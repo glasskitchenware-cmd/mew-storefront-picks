@@ -493,4 +493,4 @@ if(!ios)return;document.addEventListener("click",async e=>{const a=e.target.clos
 const l=a.textContent;a.textContent="กำลังโหลดคลิป…";try{const r=await fetch(a.href);if(!r.ok)throw 0;const b=await r.blob();
 const f=new File([b],a.getAttribute("download")||"clip.mp4",{type:"video/mp4"});
 if(navigator.canShare&&navigator.canShare({files:[f]})){a.textContent=l;await navigator.share({files:[f]});return}throw 0}
-catch(err){a.textContent=l;if(err&&err.name==="AbortError")return;alert("เปิดคลิปให้แล้ว: กดปุ่มแชร์ (สี่เหลี่ยมลูกศรขึ้น) แล้วเลือก 'บันทึกวิดีโอ'");window.open(a.href,"_blank")}})})();</script></body></html>
+catch(err){a.textContent=l;if(err&&err.name==="AbortError")return;alert("เปิดคลิปให้แล้ว: กดปุ่มแชร์ (สี่เหลี่ยมลูกศรขึ้น) แล้วเลือก 'บันทึกวิดีโอ'");window.open(a.href,"_blank")}})})();</script><script src="tiktok_tab.js?v=30a" defer></script></body></html>
