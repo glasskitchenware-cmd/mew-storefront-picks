@@ -61,7 +61,7 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
   ${i.meta ? `<div class="ttb-meta">${esc(i.meta)}</div>` : ''}
   ${i.video
     ? `<video controls playsinline preload="metadata"${i.poster ? ` poster="${esc(i.poster)}"` : ''} src="${esc(i.video)}"></video>`
-    : `${i.poster ? `<img loading="lazy" alt="${esc(i.title)}" src="${esc(i.poster)}">` : ''}<div class="ttb-wait">กำลังทำคลิป ยังไม่ต้องลง</div>`}
+    : `${i.poster ? `<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(i.title)}" src="${esc(i.poster)}">` : ''}<div class="ttb-wait">คลิปกำลังมา ยังไม่ต้องลง</div>`}
   <div class="ttb-row">
     ${i.video ? `<a class="ttb-btn" href="${esc(i.video)}" download="${esc(i.id)}.mp4">⬇ โหลดคลิป</a>` : ''}
     ${i.video && i.caption ? `<button type="button" class="ttb-btn" data-ttb-copy="caption" data-id="${esc(i.id)}">คัดลอกแคปชัน</button>` : ''}
