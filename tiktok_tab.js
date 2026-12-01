@@ -53,15 +53,15 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
 
   function render() {
     const gone = load(K_TT);
-    const live = items.filter((i) => !gone.includes(i.id)).sort((a, b) => a.order - b.order);
+    /* รายการพร้อมลง = มีคลิปและแคปชันครบเท่านั้น */
+    const live = items.filter((i) => i.video && i.caption && !gone.includes(i.id)).sort((a, b) => a.order - b.order);
     document.getElementById('ttb-count').textContent = '(' + live.length + ')';
     const cards = live.map((i) => `
 <div class="ttb-card">
   <div class="ttb-title"><span>#${esc(i.order)}</span> ${esc(i.title)}</div>
   ${i.meta ? `<div class="ttb-meta">${esc(i.meta)}</div>` : ''}
-  ${i.video
-    ? `<video controls playsinline preload="metadata"${i.poster ? ` poster="${esc(i.poster)}"` : ''} src="${esc(i.video)}"></video>`
-    : `${i.poster ? `<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(i.title)}" src="${esc(i.poster)}">` : ''}<div class="ttb-wait">คลิปกำลังมา ยังไม่ต้องลง</div>`}
+  <video controls playsinline preload="metadata"${i.poster ? ` poster="${esc(i.poster)}"` : ''} src="${esc(i.video)}"></video>
+  ${i.note ? `<div class="ttb-wait">${esc(i.note)}</div>` : ''}
   <div class="ttb-row">
     ${i.video ? `<a class="ttb-btn" href="${esc(i.video)}" download="${esc(i.id)}.mp4">⬇ โหลดคลิป</a>` : ''}
     ${i.video && i.caption ? `<button type="button" class="ttb-btn" data-ttb-copy="caption" data-id="${esc(i.id)}">คัดลอกแคปชัน</button>` : ''}
