@@ -3,7 +3,7 @@
     "items":  [
                   {
                       "id":  "tt-whistle-ep1",
-                      "order":  0,
+                      "order":  1,
                       "title":  "ผิวปากตอนกลางคืน EP.1/3",
                       "meta":  "ผี · 77 วิ · แนวตั้ง 720×1280",
                       "video":  "videos/TT_WHISTLE_EP01.mp4",
@@ -13,7 +13,7 @@
                   },
                   {
                       "id":  "tt-whistle-ep2",
-                      "order":  1,
+                      "order":  2,
                       "title":  "ผิวปากตอนกลางคืน EP.2/3",
                       "meta":  "ผี · 77 วิ · แนวตั้ง 720×1280",
                       "video":  "videos/TT_WHISTLE_EP02.mp4",
@@ -23,7 +23,7 @@
                   },
                   {
                       "id":  "tt-whistle-ep3",
-                      "order":  2,
+                      "order":  3,
                       "title":  "ผิวปากตอนกลางคืน EP.3/3",
                       "meta":  "ผี · 77 วิ · แนวตั้ง 720×1280",
                       "video":  "videos/TT_WHISTLE_EP03.mp4",
@@ -33,7 +33,7 @@
                   },
                   {
                       "id":  "tt-underhouse-ep1",
-                      "order":  3,
+                      "order":  4,
                       "title":  "เสียงเรียกใต้ถุน EP.1/3",
                       "meta":  "ผี · 75 วิ · แนวตั้ง 1080×1920",
                       "video":  "videos/TT_UNDERHOUSE_EP01.mp4",
@@ -43,7 +43,7 @@
                   },
                   {
                       "id":  "tt-yayspeed-ep1",
-                      "order":  4,
+                      "order":  5,
                       "title":  "ยายสปีด EP.1",
                       "meta":  "ผี · 77 วิ · แนวตั้ง 720×1280",
                       "video":  "videos/TT_YAYSPEED_EP01.mp4",
