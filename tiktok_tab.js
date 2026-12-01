@@ -1,7 +1,7 @@
 /* แถบ Shopee / TikTok ปักตะกร้า — เพิ่มทับหน้าเดิมโดยไม่ลบของเดิม
    รายการ TikTok อ่านจาก tiktok_basket.json (เพิ่มคลิปใหม่ = แก้ไฟล์ JSON + อัปวิดีโอ) */
 (() => {
-  const K_TT = 'ttb_removed_tiktok_v1';
+  const K = { tiktok: 'ttb_removed_tiktok_v1', story: 'ttb_removed_story_v1' };
   const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,27 +35,38 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
   const bar = document.createElement('div');
   bar.id = 'ttb-bar';
   bar.setAttribute('role', 'tablist');
-  bar.innerHTML = '<button type="button" role="tab" data-ttb-tab="shopee">Shopee Video</button><button type="button" role="tab" data-ttb-tab="tiktok">TikTok ปักตะกร้า <span id="ttb-count"></span></button>';
+  bar.innerHTML = '<button type="button" role="tab" data-ttb-tab="shopee">Shopee Video</button><button type="button" role="tab" data-ttb-tab="tiktok">TikTok ปักตะกร้า <span id="ttb-count"></span></button><button type="button" role="tab" data-ttb-tab="story">TikTok เรื่องผี <span id="ttb-count-story"></span></button>';
   document.body.insertBefore(bar, document.body.firstChild);
 
   const panel = document.createElement('div');
   panel.id = 'ttb-panel';
   document.body.appendChild(panel);
 
-  let items = [];
-  let failed = false;
+  const data = { tiktok: [], story: [] };
+  const failed = { tiktok: false, story: false };
+  let tabNow = 'shopee';
 
   function show(tab) {
-    document.body.classList.toggle('ttb-on', tab === 'tiktok');
+    tabNow = tab;
+    document.body.classList.toggle('ttb-on', tab !== 'shopee');
     bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.ttbTab === tab)));
     document.querySelectorAll('video').forEach((v) => v.pause());
+    render();
+  }
+
+  /* รายการพร้อมลง = มีคลิปและแคปชันครบ และยังไม่ถูกลบในเครื่องนี้ */
+  function ready(tab) {
+    const gone = load(K[tab]);
+    return data[tab].filter((i) => i.video && i.caption && !gone.includes(i.id)).sort((a, b) => a.order - b.order);
   }
 
   function render() {
-    const gone = load(K_TT);
-    /* รายการพร้อมลง = มีคลิปและแคปชันครบเท่านั้น */
-    const live = items.filter((i) => i.video && i.caption && !gone.includes(i.id)).sort((a, b) => a.order - b.order);
-    document.getElementById('ttb-count').textContent = '(' + live.length + ')';
+    document.getElementById('ttb-count').textContent = '(' + ready('tiktok').length + ')';
+    document.getElementById('ttb-count-story').textContent = '(' + ready('story').length + ')';
+    if (tabNow === 'shopee') return;
+    const tab = tabNow;
+    const gone = load(K[tab]);
+    const live = ready(tab);
     const cards = live.map((i) => `
 <div class="ttb-card">
   <div class="ttb-title"><span>#${esc(i.order)}</span> ${esc(i.title)}</div>
@@ -66,15 +77,19 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
     ${i.video ? `<a class="ttb-btn" href="${esc(i.video)}" download="${esc(i.id)}.mp4">⬇ โหลดคลิป</a>` : ''}
     ${i.video && i.caption ? `<button type="button" class="ttb-btn" data-ttb-copy="caption" data-id="${esc(i.id)}">คัดลอกแคปชัน</button>` : ''}
   </div>
-  <div class="ttb-row"><button type="button" class="ttb-btn alt" data-ttb-copy="product" data-id="${esc(i.id)}">คัดลอกชื่อสินค้า</button></div>
+  ${i.product ? `<div class="ttb-row"><button type="button" class="ttb-btn alt" data-ttb-copy="product" data-id="${esc(i.id)}">คัดลอกชื่อสินค้า</button></div>` : ''}
+  ${i.cover ? `<div class="ttb-row"><a class="ttb-btn alt" href="${esc(i.cover)}" download="${esc(i.id)}-cover.jpg">⬇ โหลดปก</a></div>` : ''}
   <button type="button" class="ttb-del" data-ttb-del="${esc(i.id)}">ลบ</button>
 </div>`).join('');
-    const empty = failed
+    const empty = failed[tab]
       ? '<div class="ttb-foot">โหลดรายการไม่ได้ ลองรีเฟรชอีกครั้ง</div>'
       : '<div class="ttb-foot">ยังไม่มีคลิปรอลงในแถบนี้</div>';
-    panel.innerHTML = '<h2>TikTok ปักตะกร้า</h2><div class="ttb-sub">ทำตามลำดับ: โหลดคลิป → คัดลอกแคปชัน → ค้นชื่อสินค้าในแอปแล้วปักตะกร้า → โพสต์</div>'
+    const head = tab === 'story'
+      ? '<h2>TikTok เรื่องผี</h2><div class="ttb-sub">ทำตามลำดับ: โหลดคลิปและปก → คัดลอกแคปชัน → เปิดป้ายสร้างด้วย AI → ตั้ง "เฉพาะฉัน" → โพสต์</div>'
+      : '<h2>TikTok ปักตะกร้า</h2><div class="ttb-sub">ทำตามลำดับ: โหลดคลิป → คัดลอกแคปชัน → ค้นชื่อสินค้าในแอปแล้วปักตะกร้า → โพสต์</div>';
+    panel.innerHTML = head
       + (cards || empty)
-      + (gone.length ? `<div class="ttb-foot">ลบไปแล้ว ${gone.length} รายการ · <button type="button" data-ttb-restore="tt">เอากลับมา</button></div>` : '');
+      + (gone.length ? `<div class="ttb-foot">ลบไปแล้ว ${gone.length} รายการ · <button type="button" data-ttb-restore="1">เอากลับมา</button></div>` : '');
   }
 
   async function copy(text) {
@@ -94,9 +109,9 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
     const d = b.dataset;
     if (d.ttbTab) {
       show(d.ttbTab);
-      history.replaceState(null, '', d.ttbTab === 'tiktok' ? '#tiktok' : location.pathname + location.search);
+      history.replaceState(null, '', d.ttbTab === 'shopee' ? location.pathname + location.search : '#' + d.ttbTab);
     } else if (d.ttbCopy) {
-      const i = items.find((x) => x.id === d.id);
+      const i = (data[tabNow] || []).find((x) => x.id === d.id);
       if (!i) return;
       const text = d.ttbCopy === 'caption' ? i.caption : (i.product || i.title);
       const label = b.textContent;
@@ -105,19 +120,20 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
       if (ok) b.classList.add('ok'); else prompt('กดค้างเพื่อคัดลอก', text);
       setTimeout(() => { b.textContent = label; b.classList.remove('ok'); }, 1600);
     } else if (d.ttbDel) {
-      const i = items.find((x) => x.id === d.ttbDel);
-      if (i && confirm('ลบ "' + i.title + '" ออกจากรายการใช่ไหม?\n(ลงเสร็จแล้วค่อยลบ)')) { save(K_TT, [...load(K_TT), i.id]); render(); }
+      const i = (data[tabNow] || []).find((x) => x.id === d.ttbDel);
+      if (i && confirm('ลบ "' + i.title + '" ออกจากรายการใช่ไหม?\n(ลงเสร็จแล้วค่อยลบ)')) { save(K[tabNow], [...load(K[tabNow]), i.id]); render(); }
     } else if (d.ttbRestore) {
       if (confirm('เอารายการที่ลบไปแล้วกลับมาทั้งหมดใช่ไหม?')) {
-        save(K_TT, []); render();
+        save(K[tabNow], []); render();
       }
     }
   });
 
-  show(location.hash === '#tiktok' ? 'tiktok' : 'shopee');
-  render();
-  fetch('tiktok_basket.json?v=' + Date.now())
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { items = d.items || []; render(); })
-    .catch(() => { failed = true; render(); });
+  show(location.hash === '#tiktok' ? 'tiktok' : location.hash === '#story' ? 'story' : 'shopee');
+  [['tiktok', 'tiktok_basket.json'], ['story', 'tiktok_story.json']].forEach(([tab, file]) => {
+    fetch(file + '?v=' + Date.now())
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => { data[tab] = d.items || []; render(); })
+      .catch(() => { failed[tab] = true; render(); });
+  });
 })();
