@@ -29,7 +29,10 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
 .ttb-btn.ok{background:#2e7d32;color:#fff}
 .ttb-del{display:block;width:100%;margin-top:8px;font:inherit;font-size:14px;padding:9px;border:1.5px solid #e8c4c0;border-radius:10px;background:#fff;color:#b3261e}
 .ttb-foot{text-align:center;font-size:14px;color:#666;padding:8px}
-.ttb-foot button{font:inherit;font-size:14px;border:0;background:none;color:#9c27b0;text-decoration:underline}`;
+.ttb-foot button{font:inherit;font-size:14px;border:0;background:none;color:#9c27b0;text-decoration:underline}
+.ttb-card.hold{background:#fdecea;border:2px dashed #b3261e}
+.ttb-badge{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:#b3261e;border-radius:8px;padding:5px 10px;margin-bottom:6px}
+.ttb-why{font-size:14px;color:#5f1a15;margin-top:4px}`;
   document.head.appendChild(style);
 
   const bar = document.createElement('div');
@@ -44,6 +47,8 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
 
   const data = { tiktok: [], story: [] };
   const failed = { tiktok: false, story: false };
+  /* การ์ด HOLD (tiktok_story.json "holds") = ยังห้ามลง ไม่มีปุ่มใด ๆ และไม่นับเป็นรายการพร้อมลง */
+  let holds = [];
   let tabNow = 'shopee';
 
   function show(tab) {
@@ -87,8 +92,15 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
     const head = tab === 'story'
       ? '<h2>TikTok เรื่องผี</h2><div class="ttb-sub">ทำตามลำดับ: โหลดคลิปและปก → คัดลอกแคปชัน → เปิดป้ายสร้างด้วย AI → ตั้ง "เฉพาะฉัน" → โพสต์</div>'
       : '<h2>TikTok ปักตะกร้า</h2><div class="ttb-sub">ทำตามลำดับ: โหลดคลิป → คัดลอกแคปชัน → ค้นชื่อสินค้าในแอปแล้วปักตะกร้า → โพสต์</div>';
+    const held = tab !== 'story' ? '' : holds.slice().sort((a, b) => a.order - b.order).map((h) => `
+<div class="ttb-card hold">
+  <div class="ttb-badge">⛔ HOLD · ยังห้ามลง</div>
+  <div class="ttb-title">${esc(h.title)}</div>
+  <div class="ttb-why">${esc(h.reason)}</div>
+</div>`).join('');
     panel.innerHTML = head
       + (cards || empty)
+      + held
       + (gone.length ? `<div class="ttb-foot">ลบไปแล้ว ${gone.length} รายการ · <button type="button" data-ttb-restore="1">เอากลับมา</button></div>` : '');
   }
 
@@ -133,7 +145,7 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
   [['tiktok', 'tiktok_basket.json'], ['story', 'tiktok_story.json']].forEach(([tab, file]) => {
     fetch(file + '?v=' + Date.now())
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((d) => { data[tab] = d.items || []; render(); })
+      .then((d) => { data[tab] = d.items || []; if (tab === 'story') holds = d.holds || []; render(); })
       .catch(() => { failed[tab] = true; render(); });
   });
 })();
