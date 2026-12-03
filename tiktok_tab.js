@@ -16,7 +16,7 @@ body.ttb-on>*:not(#ttb-bar):not(#ttb-panel):not(script):not(style){display:none!
 body.ttb-on #ttb-panel{display:grid;gap:10px}
 #ttb-panel h2{margin:0;font-size:22px;color:#111}
 .ttb-sub{font-size:14px;color:#555}
-.ttb-card{background:#fff;border:1.5px solid #e1bee7;border-radius:12px;padding:10px;color:#222}
+.ttb-card{scroll-margin-top:72px;background:#fff;border:1.5px solid #e1bee7;border-radius:12px;padding:10px;color:#222}
 .ttb-title{font-weight:700;color:#4a148c}.ttb-title span{color:#c2185b}
 .ttb-meta{font-size:13px;color:#666;margin-top:4px}
 .ttb-card video,.ttb-card img{display:block;width:100%;max-width:300px;margin:8px auto;border-radius:10px;background:#000}
@@ -59,10 +59,27 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
     render();
   }
 
+  /* ชุดที่ขึ้นเว็บใหม่สุดอยู่บนสุด (ฟิลด์ added = เวลาขึ้นเว็บจริง · ไม่ใส่ = ถือว่าใหม่สุด) ในชุดเดียวกันเรียง EP.1 ก่อน */
+  function newestFirst(items) {
+    const series = (i) => i.id.replace(/-ep\d+$/, '');
+    const when = (i) => Date.parse(i.added) || Number.MAX_SAFE_INTEGER;
+    const top = {};
+    items.forEach((i) => { top[series(i)] = Math.max(top[series(i)] || 0, when(i)); });
+    return items.slice().sort((a, b) => top[series(b)] - top[series(a)] || series(a).localeCompare(series(b)) || a.order - b.order);
+  }
+
+  /* ลิงก์ตรง: #story/<id> หรือ #tiktok/<id> */
+  const route = () => { const [tab, id] = location.hash.slice(1).split('/'); return { tab: tab === 'tiktok' || tab === 'story' ? tab : 'shopee', id: id || '' }; };
+  let wanted = route().id;
+  function jump() {
+    const card = wanted && document.getElementById('c-' + wanted);
+    if (card) card.scrollIntoView({ block: 'start' });
+  }
+
   /* รายการพร้อมลง = มีคลิปและแคปชันครบ และยังไม่ถูกลบในเครื่องนี้ */
   function ready(tab) {
     const gone = load(K[tab]);
-    return data[tab].filter((i) => i.video && i.caption && !gone.includes(i.id)).sort((a, b) => a.order - b.order);
+    return newestFirst(data[tab].filter((i) => i.video && i.caption && !gone.includes(i.id)));
   }
 
   function render() {
@@ -73,7 +90,7 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
     const gone = load(K[tab]);
     const live = ready(tab);
     const cards = live.map((i) => `
-<div class="ttb-card">
+<div class="ttb-card" id="c-${esc(i.id)}">
   <div class="ttb-title"><span>#${esc(i.order)}</span> ${esc(i.title)}</div>
   ${i.meta ? `<div class="ttb-meta">${esc(i.meta)}</div>` : ''}
   <video controls playsinline preload="metadata"${i.poster ? ` poster="${esc(i.poster)}"` : ''} src="${esc(i.video)}"></video>
@@ -84,6 +101,7 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
   </div>
   ${i.product ? `<div class="ttb-row"><button type="button" class="ttb-btn alt" data-ttb-copy="product" data-id="${esc(i.id)}">คัดลอกชื่อสินค้า</button></div>` : ''}
   ${i.cover ? `<div class="ttb-row"><a class="ttb-btn alt" href="${esc(i.cover)}" download="${esc(i.id)}-cover.jpg">⬇ โหลดปก</a></div>` : ''}
+  <div class="ttb-foot"><a href="#${tab}/${esc(i.id)}">ลิงก์ตรงคลิปนี้</a></div>
   <button type="button" class="ttb-del" data-ttb-del="${esc(i.id)}">ลบ</button>
 </div>`).join('');
     const empty = failed[tab]
@@ -141,11 +159,12 @@ body.ttb-on #ttb-panel{display:grid;gap:10px}
     }
   });
 
-  show(location.hash === '#tiktok' ? 'tiktok' : location.hash === '#story' ? 'story' : 'shopee');
+  show(route().tab);
+  window.addEventListener('hashchange', () => { wanted = route().id; show(route().tab); jump(); });
   [['tiktok', 'tiktok_basket.json'], ['story', 'tiktok_story.json']].forEach(([tab, file]) => {
     fetch(file + '?v=' + Date.now())
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((d) => { data[tab] = d.items || []; if (tab === 'story') holds = d.holds || []; render(); })
+      .then((d) => { data[tab] = d.items || []; if (tab === 'story') holds = d.holds || []; render(); if (tab === tabNow) jump(); })
       .catch(() => { failed[tab] = true; render(); });
   });
 })();
