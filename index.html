@@ -4,11 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>น้องมิว Mew Story · เรื่องผีไทย ของใช้ และสติกเกอร์</title>
-<script>
-// ลิงก์การ์ดเดิม (#story/…, #tiktok/…) ต้องใช้ได้ต่อ: ส่งไปหน้าทำงานก่อนวาดหน้าใดๆ
-if (/^#(story|tiktok)(\/|$)/.test(location.hash)) location.replace('work.html' + location.hash);
-addEventListener('hashchange', function () { if (/^#(story|tiktok)(\/|$)/.test(location.hash)) location.replace('work.html' + location.hash); });
-</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Leelawadee UI",Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.55}
@@ -83,7 +78,6 @@ document.querySelector('#clip button').onclick = function () {
   <a class="btn" href="https://www.instagram.com/miu_mewstory/">Instagram</a>
 </div>
 
-<footer><a href="work.html">สำหรับทีมงาน</a></footer>
 </main>
 <script>
 // เติมเฉพาะสินค้าที่ตรวจลิงก์และผ่านเกณฑ์ภายในแล้ว สูงสุด 6 ชิ้น: {name, use, url, image?}
