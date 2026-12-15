@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "items": [
+    {
+      "id": "tt-canal-shadow-ep1",
+      "added": "2026-12-15T03:22:00Z",
+      "order": 15,
+      "title": "เงาใต้คลอง EP.1/3 — เสียงเรียกจากท่าน้ำ",
+      "meta": "ผี · 10 วิ · แนวตั้ง 720×1280",
+      "video": "videos/TT_CANAL_SHADOW_EP01.mp4",
+      "poster": "videos/TT_CANAL_SHADOW_EP01.jpg",
+      "cover": "videos/TT_CANAL_SHADOW_EP01.jpg",
+      "caption": "เงาใต้คลอง EP.1/3 — เสียงเรียกจากท่าน้ำ\nถ้าได้ยินเสียงคนเรียกชื่อตอนดึกริมคลอง คุณจะหันไปดูไหม\n(เรื่องแต่งจากความเชื่อพื้นบ้าน สร้างด้วย AI)\n#เรื่องผี #ความเชื่อไทย #เงาใต้คลอง #AIGC"
+    },
+    {
+      "id": "tt-canal-shadow-ep2",
+      "added": "2026-12-15T03:22:00Z",
+      "order": 16,
+      "title": "เงาใต้คลอง EP.2/3 — รอยเท้าเปียกหน้าบ้าน",
+      "meta": "ผี · 10 วิ · แนวตั้ง 720×1280",
+      "video": "videos/TT_CANAL_SHADOW_EP02.mp4",
+      "poster": "videos/TT_CANAL_SHADOW_EP02.jpg",
+      "cover": "videos/TT_CANAL_SHADOW_EP02.jpg",
+      "caption": "เงาใต้คลอง EP.2/3 — รอยเท้าเปียกหน้าบ้าน\nรอยเท้าเปียกหยุดอยู่ตรงหน้าประตู ทั้งที่ฝนไม่ได้ตก\n(เรื่องแต่งจากความเชื่อพื้นบ้าน สร้างด้วย AI)\n#เรื่องผี #ความเชื่อไทย #เงาใต้คลอง #AIGC"
+    },
+    {
+      "id": "tt-canal-shadow-ep3",
+      "added": "2026-12-15T03:22:00Z",
+      "order": 17,
+      "title": "เงาใต้คลอง EP.3/3 — อย่าก้มมองลงไปในน้ำ",
+      "meta": "ผี · 10 วิ · แนวตั้ง 720×1280",
+      "video": "videos/TT_CANAL_SHADOW_EP03.mp4",
+      "poster": "videos/TT_CANAL_SHADOW_EP03.jpg",
+      "cover": "videos/TT_CANAL_SHADOW_EP03.jpg",
+      "caption": "เงาใต้คลอง EP.3/3 — อย่าก้มมองลงไปในน้ำ\nบทสรุปของเงาที่รออยู่ใต้คลอง\n(เรื่องแต่งจากความเชื่อพื้นบ้าน สร้างด้วย AI)\n#เรื่องผี #ความเชื่อไทย #เงาใต้คลอง #AIGC"
+    },
     {
       "id": "tt-samphraeng-ep1",
       "added": "2026-12-04T09:21:47Z",
