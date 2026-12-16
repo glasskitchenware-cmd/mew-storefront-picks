@@ -29,6 +29,10 @@ a.btn.main{background:#a78bfa;color:#1e1b4b;border-color:#a78bfa}
 .muted{color:#94a3b8;font-size:14px;margin:4px 0 0}
 footer{text-align:center;font-size:12px;color:#64748b;margin-top:34px}
 footer a{color:#64748b}
+.hub{display:grid;gap:10px;margin-top:6px}
+.hub a{display:block;text-decoration:none;color:#fff;background:#1e293b;border:1px solid #475569;border-radius:14px;padding:14px 16px;font-weight:700;font-size:17px}
+.hub a small{display:block;font-weight:400;font-size:13px;color:#94a3b8}
+h2{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -40,6 +44,13 @@ footer a{color:#64748b}
   <h1>น้องมิว Mew Story</h1>
   <p>เรื่องผีไทย ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว</p>
 </header>
+
+<nav class="hub" aria-label="ทางลัด">
+  <a href="https://www.youtube.com/playlist?list=PLZsKRj3T7Mz4">🕯️ ดูเรื่องผีบ้านยายรวดเดียวจบ<small>รวมตอนจบใน YouTube เปิดแล้วดูต่อกันได้เลย</small></a>
+  <a href="https://store.line.me/stickershop/author/6819624/th">🎨 สติกเกอร์ LINE แก๊งน้องมิว<small>เลือกตัวที่ใช่ไว้ส่งหาคนที่บ้าน</small></a>
+  <a href="#things">🛒 ของใช้จริงที่น้องมิวเลือก<small>ของใช้ในบ้านแบบเดียวกับชีวิตประจำวัน</small></a>
+  <a href="#edit">✂️ จ้างตัดต่อคลิปสั้น เริ่ม ฿149<small>มีคลิปดิบแต่ตัดไม่ทัน ทักมาสอบถามได้</small></a>
+</nav>
 
 <h2>คลิปล่าสุด</h2>
 <!-- เปลี่ยนคลิป: แก้ data-id และชื่อ (ใช้เฉพาะคลิปที่เผยแพร่สาธารณะแล้ว) · ปกใช้เฟรมแนวตั้ง oar2 เพื่อไม่ให้ถูกครอป -->
@@ -60,7 +71,7 @@ document.querySelector('#clip button').onclick = function () {
   <a class="btn" href="https://www.tiktok.com/@nongmiu.gang">เรื่องผีใน TikTok</a>
 </div>
 
-<h2>ของที่น้องมิวเลือก</h2>
+<h2 id="things">ของที่น้องมิวเลือก</h2>
 <div id="products"></div>
 
 <h2>สติกเกอร์และธีม LINE</h2>
@@ -70,6 +81,14 @@ document.querySelector('#clip button').onclick = function () {
     <a class="btn main" href="https://store.line.me/stickershop/author/6819624/th">สติกเกอร์ · อิโมจิ</a>
     <a class="btn" href="https://store.line.me/themeshop/author/13275457/th">ธีม</a>
   </div>
+</div>
+
+<h2 id="edit">จ้างตัดต่อคลิปสั้น</h2>
+<div class="card">
+  <p style="margin:0">ส่งคลิปดิบมา เราตัดเป็นคลิปแนวตั้งให้</p>
+  <p class="muted">เบสิก ไม่เกิน 30 วินาที 149 บาท · ยอดนิยม ไม่เกิน 60 วินาที มีซับ 290 บาท · จัดเต็ม 490 บาท</p>
+  <p class="muted">กำลังเตรียมเปิดรับงาน สอบถามได้ แต่ยังไม่รับโอนเงิน</p>
+  <div class="row" style="grid-template-columns:1fr"><a class="btn main" href="https://line.me/R/ti/p/@820rbpvy">ทัก LINE สอบถาม</a></div>
 </div>
 
 <h2>ติดตามเรา</h2>
