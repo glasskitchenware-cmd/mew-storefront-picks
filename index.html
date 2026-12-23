@@ -32,7 +32,20 @@ footer a{color:#64748b}
 .hub{display:grid;gap:10px;margin-top:6px}
 .hub a{display:block;text-decoration:none;color:#fff;background:#1e293b;border:1px solid #475569;border-radius:14px;padding:14px 16px;font-weight:700;font-size:17px}
 .hub a small{display:block;font-weight:400;font-size:13px;color:#94a3b8}
-h2{scroll-margin-top:12px}
+h2{scroll-margin-top:64px}
+html{scroll-behavior:smooth}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:9px 0;background:#0f172a}
+.bar a,.filter button{flex:0 0 auto;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#fff;text-decoration:none;font:inherit;font-size:14px}
+.filter{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
+.filter button[aria-pressed="true"]{background:#fde68a;color:#422006;border-color:#fde68a}
+.pick{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;margin-bottom:10px;text-decoration:none;color:#fff}
+.pick i{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:14px;background:#312e81;display:flex;align-items:center;justify-content:center}
+.pick b{display:block}.pick small{display:block;color:#cbd5e1}.pick em{font-style:normal;color:#c4b5fd;font-size:14px;font-weight:700}
+#products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#products .card{display:flex;flex-direction:column;padding:12px;font-size:14px}
+#products .card .btn{margin-top:auto;padding:11px 6px}
+#products .muted{margin-bottom:10px;font-size:13px}
+@media(max-width:340px){#products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -45,6 +58,10 @@ h2{scroll-margin-top:12px}
   <p>เรื่องผีไทย ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว</p>
 </header>
 
+<nav class="bar" aria-label="เมนูหน้า">
+  <a href="#match">🕯️ เข้ากับคลิป</a><a href="#latest">▶ คลิปล่าสุด</a><a href="#things">🛒 ของใช้</a><a href="#line">🎨 สติกเกอร์</a><a href="#edit">✂️ ตัดต่อ</a>
+</nav>
+
 <nav class="hub" aria-label="ทางลัด">
   <a href="https://www.youtube.com/playlist?list=PLZsKRj3T7Mz4">🕯️ ดูเรื่องผีบ้านยายรวดเดียวจบ<small>รวมตอนจบใน YouTube เปิดแล้วดูต่อกันได้เลย</small></a>
   <a href="https://store.line.me/stickershop/author/6819624/th">🎨 สติกเกอร์ LINE แก๊งน้องมิว<small>เลือกตัวที่ใช่ไว้ส่งหาคนที่บ้าน</small></a>
@@ -52,7 +69,12 @@ h2{scroll-margin-top:12px}
   <a href="#edit">✂️ จ้างตัดต่อคลิปสั้น เริ่ม ฿149<small>มีคลิปดิบแต่ตัดไม่ทัน ทักมาสอบถามได้</small></a>
 </nav>
 
-<h2>คลิปล่าสุด</h2>
+<h2 id="match">คืนนี้บ้านยาย และบ้านมีแมว</h2>
+<a class="card pick" rel="sponsored noopener" href="https://s.shopee.co.th/A00IHgONh6"><i aria-hidden="true">💡</i><span><b>หลอดไฟเซ็นเซอร์แสง Eve Lighting 13W</b><small>ไฟหน้าบ้านติดเองตอนมืด</small><em>ดูที่ Shopee ›</em></span></a>
+<a class="card pick" rel="sponsored noopener" href="https://s.shopee.co.th/1LiJxf7M02"><i aria-hidden="true">🌙</i><span><b>ไฟ LED เซ็นเซอร์แบบชาร์จ พับได้</b><small>ไว้ตามทางเดินตอนลุกกลางดึก</small><em>ดูที่ Shopee ›</em></span></a>
+<a class="card pick" rel="sponsored noopener" href="https://s.shopee.co.th/AUwYx8DwXd"><i aria-hidden="true">🐈</i><span><b>P&amp;P อุโมงค์แมว</b><small>ที่มุดเล่นของแมวที่บ้าน</small><em>ดูที่ Shopee ›</em></span></a>
+
+<h2 id="latest">คลิปล่าสุด</h2>
 <!-- เปลี่ยนคลิป: แก้ data-id และชื่อ (ใช้เฉพาะคลิปที่เผยแพร่สาธารณะแล้ว) · ปกใช้เฟรมแนวตั้ง oar2 เพื่อไม่ให้ถูกครอป -->
 <div class="video" id="clip" data-id="tuuYowk10cI">
   <button type="button" aria-label="เล่นคลิป"><img src="https://i.ytimg.com/vi/tuuYowk10cI/oar2.jpg" alt=""><span>▶</span></button>
@@ -72,9 +94,10 @@ document.querySelector('#clip button').onclick = function () {
 </div>
 
 <h2 id="things">ของที่น้องมิวเลือก</h2>
+<div class="filter" id="filter"></div>
 <div id="products"></div>
 
-<h2>สติกเกอร์และธีม LINE</h2>
+<h2 id="line">สติกเกอร์และธีม LINE</h2>
 <div class="card">แก๊งน้องมิว ทูน่า สลิด และเพื่อนๆ
   <p class="chips">ซีรีส์: น้องมิวคุยงาน · ทูน่า · น้องมิวทุกวัน · แก๊งน้องมิวเทศกาล</p>
   <div class="row">
@@ -123,12 +146,20 @@ var box = document.getElementById('products');
 document.getElementById('ad').hidden = !PRODUCTS.length; // ป้ายโฆษณาแสดงเมื่อมีลิงก์ affiliate
 if (!PRODUCTS.length) box.innerHTML = '<div class="card">กำลังคัดของชุดใหม่<p class="muted">จะขึ้นเมื่อตรวจสินค้าและลิงก์แล้ว</p></div>';
 PRODUCTS.slice(0, 40).forEach(function (p) {
-  var c = document.createElement('div'); c.className = 'card'; c.style.marginBottom = '10px';
+  var c = document.createElement('div'); c.className = 'card'; c.dataset.cat = /แมว|สัตว์เลี้ยง/.test(p.name) ? 'แมว' : /ไฟ/.test(p.name) ? 'ไฟ' : /น้ำยา|ผงขจัด/.test(p.name) ? 'ทำความสะอาด' : 'จัดบ้านและครัว';
   if (p.image) { var i = document.createElement('img'); i.src = p.image; i.alt = p.name; i.style.cssText = 'width:100%;border-radius:10px'; c.appendChild(i); }
   var n = document.createElement('div'); n.textContent = p.name; c.appendChild(n);
   var u = document.createElement('p'); u.className = 'muted'; u.textContent = p.use; c.appendChild(u);
   var a = document.createElement('a'); a.className = 'btn main'; a.href = p.url; a.rel = 'sponsored noopener'; a.textContent = 'ดูที่ Shopee'; c.appendChild(a);
   box.appendChild(c);
+});
+['ทั้งหมด', 'แมว', 'ไฟ', 'จัดบ้านและครัว', 'ทำความสะอาด'].forEach(function (k, n) {
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', !n);
+  b.onclick = function () {
+    [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    [].forEach.call(box.children, function (c) { c.style.display = !n || c.dataset.cat === k ? '' : 'none'; });
+  };
+  document.getElementById('filter').appendChild(b);
 });
 </script>
 </body>
