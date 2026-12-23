@@ -102,6 +102,16 @@ document.querySelector('#clip button').onclick = function () {
 // เติมเฉพาะสินค้าที่ตรวจลิงก์และผ่านเกณฑ์ภายในแล้ว สูงสุด 6 ชิ้น: {name, use, url, image?}
 // ห้ามใส่ราคาตายตัวหรือตัวเลขค่าคอม
 var PRODUCTS = [
+{name: 'P&P พลั่วตักทรายแมว', use: 'ของใช้สำหรับกระบะทรายแมว', url: 'https://s.shopee.co.th/3LTOLMJxYm'},
+{name: 'P&P ผ้าเปียกเช็ดทำความสะอาดสัตว์เลี้ยง 80 แผ่น', use: 'เช็ดทำความสะอาดสัตว์เลี้ยง', url: 'https://s.shopee.co.th/60U9WRRqPG'},
+{name: 'Taili ถุงเก็บสูญญากาศ 3D แบบไม่ต้องใช้ปั๊ม', use: 'เก็บผ้านวมและเสื้อผ้า', url: 'https://s.shopee.co.th/4B2VKw2vUM'},
+{name: 'รางเก็บสายไฟแบบยืดหยุ่น 1 เมตร', use: 'จัดระเบียบสายไฟ', url: 'https://s.shopee.co.th/4fylvqJ1eM'},
+{name: 'คลิปหนีบผ้าม่านอาบน้ำ 2 ชิ้น', use: 'ยึดม่านกันน้ำกระเซ็น', url: 'https://s.shopee.co.th/80FDuDhJNh'},
+{name: 'ที่คีบอาหารสแตนเลสหัวซิลิโคน', use: 'ของใช้ในครัว', url: 'https://s.shopee.co.th/A00IHoh0ix'},
+{name: 'Chuno ชั้นเหล็กติดผนัง 12 x 60 ซม.', use: 'วางของติดผนัง', url: 'https://s.shopee.co.th/2qX7ketnSn'},
+{name: 'Hemnes ราวแขวนพร้อมชั้นวางรองเท้า', use: 'แขวนเสื้อ กระเป๋า และวางรองเท้า', url: 'https://s.shopee.co.th/1BOtlZWi5E'},
+{name: 'Shark Master น้ำยาล้างเครื่องซักผ้า', use: 'ทำความสะอาดเครื่องซักผ้า อ่านวิธีใช้ก่อนใช้', url: 'https://s.shopee.co.th/7pvnheP2ew'},
+{name: 'XVX ถุงหอมปรับอากาศแบบแขวน', use: 'แขวนในห้องน้ำหรือตู้เสื้อผ้า', url: 'https://s.shopee.co.th/7KzX6fOuxf'},
   {name: 'กล่องผ้าพับได้ สำหรับผ้านวมและเสื้อผ้า', use: 'เก็บของให้เป็นระเบียบ', url: 'https://s.shopee.co.th/3B9y92hXxD'},
   {name: 'Eve Lighting หลอดไฟเซ็นเซอร์แสง 13W', use: 'หลอดไฟเปิดปิดตามแสง', url: 'https://s.shopee.co.th/A00IHgONh6'},
   {name: 'ไฟ LED เซ็นเซอร์แบบชาร์จ พับได้', use: 'ไฟติดตั้งเสริมในบ้าน', url: 'https://s.shopee.co.th/1LiJxf7M02'},
@@ -112,7 +122,7 @@ var PRODUCTS = [
 var box = document.getElementById('products');
 document.getElementById('ad').hidden = !PRODUCTS.length; // ป้ายโฆษณาแสดงเมื่อมีลิงก์ affiliate
 if (!PRODUCTS.length) box.innerHTML = '<div class="card">กำลังคัดของชุดใหม่<p class="muted">จะขึ้นเมื่อตรวจสินค้าและลิงก์แล้ว</p></div>';
-PRODUCTS.slice(0, 6).forEach(function (p) {
+PRODUCTS.slice(0, 40).forEach(function (p) {
   var c = document.createElement('div'); c.className = 'card'; c.style.marginBottom = '10px';
   if (p.image) { var i = document.createElement('img'); i.src = p.image; i.alt = p.name; i.style.cssText = 'width:100%;border-radius:10px'; c.appendChild(i); }
   var n = document.createElement('div'); n.textContent = p.name; c.appendChild(n);
