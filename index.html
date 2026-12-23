@@ -101,7 +101,14 @@ document.querySelector('#clip button').onclick = function () {
 <script>
 // เติมเฉพาะสินค้าที่ตรวจลิงก์และผ่านเกณฑ์ภายในแล้ว สูงสุด 6 ชิ้น: {name, use, url, image?}
 // ห้ามใส่ราคาตายตัวหรือตัวเลขค่าคอม
-var PRODUCTS = [];
+var PRODUCTS = [
+  {name: 'กล่องผ้าพับได้ สำหรับผ้านวมและเสื้อผ้า', use: 'เก็บของให้เป็นระเบียบ', url: 'https://s.shopee.co.th/3B9y92hXxD'},
+  {name: 'Eve Lighting หลอดไฟเซ็นเซอร์แสง 13W', use: 'หลอดไฟเปิดปิดตามแสง', url: 'https://s.shopee.co.th/A00IHgONh6'},
+  {name: 'ไฟ LED เซ็นเซอร์แบบชาร์จ พับได้', use: 'ไฟติดตั้งเสริมในบ้าน', url: 'https://s.shopee.co.th/1LiJxf7M02'},
+  {name: 'Carlino เสาแขวนผ้าและกระเป๋า ทรงต้นไม้', use: 'ที่แขวนเสื้อและกระเป๋า', url: 'https://s.shopee.co.th/4B2VKwolzm'},
+  {name: 'กระเป๋าจัดระเบียบหลายชั้น โปร่งมองเห็น', use: 'จัดเก็บของชิ้นเล็กในตู้', url: 'https://s.shopee.co.th/9KkbUe7qEw'},
+  {name: 'Boost ผงขจัดคราบตะกรันและหินปูน', use: 'ของใช้ทำความสะอาด อ่านวิธีใช้ก่อนใช้', url: 'https://s.shopee.co.th/9KkbUc9kVs'}
+];
 var box = document.getElementById('products');
 document.getElementById('ad').hidden = !PRODUCTS.length; // ป้ายโฆษณาแสดงเมื่อมีลิงก์ affiliate
 if (!PRODUCTS.length) box.innerHTML = '<div class="card">กำลังคัดของชุดใหม่<p class="muted">จะขึ้นเมื่อตรวจสินค้าและลิงก์แล้ว</p></div>';
