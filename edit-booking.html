@@ -1,30 +1,79 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="บริการตัดต่อคลิปสั้น Mew Story: ดูตัวอย่างก่อนเปิดรับงาน">
-<title>ดูตัวอย่างก่อนเปิดรับงาน · ตัดต่อคลิป | Mew Story</title>
-<style>body{margin:0;font-family:"Leelawadee UI",Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.55}main{max-width:420px;margin:0 auto;padding:16px 14px 40px;text-align:center}video{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;margin:0 0 14px}a{display:block;margin-top:10px;padding:13px;border-radius:12px;background:#1e293b;border:1px solid #475569;color:#fff;text-decoration:none;font-weight:700}</style></head>
+<meta name="description" content="บริการตัดต่อคลิปสั้น Mew Story: เลือกแนวตัดต่อจากงานตัวอย่าง">
+<title>เลือกแนวตัดต่อคลิปสั้น | Mew Story</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Leelawadee UI",Tahoma,sans-serif;background:radial-gradient(1200px 500px at 50% -100px,#312e81,#0b1020 70%) #0b1020;background-repeat:no-repeat;color:#e8ecf6;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:0 12px 110px}
+header{text-align:center;padding:30px 4px 14px}
+.brand{letter-spacing:.3em;font-size:.75rem;font-weight:700;color:#fbbf24;text-transform:uppercase}
+h1{margin:6px 0;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.25}
+header p{margin:6px 0;color:#b9c2da}
+.badges span{display:inline-block;margin:4px 3px 0;padding:4px 10px;border-radius:99px;border:1px solid #4b5585;background:#161d38;font-size:.75rem}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:rgba(11,16,32,.93);scrollbar-width:none}
+nav button{flex:none;font:700 .9rem inherit;font-family:inherit;color:#e8ecf6;background:#1a2140;border:1px solid #3b4572;border-radius:99px;padding:9px 15px;cursor:pointer}
+nav button[aria-pressed=true]{background:#fbbf24;border-color:#fbbf24;color:#161200}
+@media(min-width:720px){nav{justify-content:center}}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(min-width:640px){#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:900px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+article{background:#141b34;border:1px solid #2c365f;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+article[hidden]{display:none}
+.media{position:relative;aspect-ratio:9/16;background:#000}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media video{object-fit:contain}
+.media button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
+.media button:after{content:"▶";position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;line-height:40px;font-size:1rem}
+.info{padding:9px 10px 12px}
+.info h2{margin:0;font-size:1rem}
+.info p{margin:3px 0 0;font-size:.8rem;color:#aab4d0}
+.info small{display:inline-block;margin-top:6px;font-size:.68rem;color:#fbbf24}
+.how{margin:22px 0 0;text-align:center;color:#b9c2da;font-size:.9rem}
+.home{display:block;text-align:center;margin-top:14px;color:#aab4d0}
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:8px 12px 10px;background:rgba(11,16,32,.96);border-top:1px solid #2c365f;text-align:center}
+.cta a{display:block;max-width:420px;margin:0 auto;padding:11px;border-radius:12px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
+.cta div{font-size:.75rem;color:#b9c2da;margin-top:4px}
+</style></head>
 <body><main>
-<h1>ดูตัวอย่างก่อนเปิดรับงาน</h1>
-<p>งานตัวอย่างสไตล์ตัดต่อคลิปแนวตั้งของ Mew Story (ยังไม่ใช่งานลูกค้า)</p>
-<p><b>ฟุตเทจชุดเดียวกัน ตัดได้หลายแนว</b><br>(แบบนิทานใช้ภาพนิ่ง) · ใช้ AI ช่วยผลิต</p>
-<h2 style="font-size:1rem;margin:0 0 6px">ดาร์คเท่ · งานตัวอย่าง</h2>
-<video controls playsinline preload="none" poster="videos/es5_dark.jpg" src="videos/es5_dark.mp4" aria-label="งานตัวอย่าง ดาร์คเท่"></video>
-<h2 style="font-size:1rem;margin:0 0 6px">ซามูไร · งานตัวอย่าง</h2>
-<video controls playsinline preload="none" poster="videos/es5_samurai.jpg" src="videos/es5_samurai.mp4" aria-label="งานตัวอย่าง ซามูไร"></video>
-<h2 style="font-size:1rem;margin:0 0 6px">หวาน · งานตัวอย่าง</h2>
-<video controls playsinline preload="none" poster="videos/es5_sweet.jpg" src="videos/es5_sweet.mp4" aria-label="งานตัวอย่าง หวาน"></video>
-<h2 style="font-size:1rem;margin:0 0 6px">สายเยอะ · งานตัวอย่าง</h2>
-<video controls playsinline preload="none" poster="videos/es5_maximal.jpg" src="videos/es5_maximal.mp4" aria-label="งานตัวอย่าง สายเยอะ"></video>
-<h2 style="font-size:1rem;margin:0 0 6px">นิทาน (ทำจากภาพนิ่ง) · งานตัวอย่าง</h2>
-<video controls playsinline preload="none" poster="videos/es5_storybook.jpg" src="videos/es5_storybook.mp4" aria-label="งานตัวอย่าง นิทาน (ทำจากภาพนิ่ง)"></video>
-<h2 style="font-size:1rem;margin:0 0 6px">AI mix เปลี่ยนฉาก · งานตัวอย่าง</h2>
-<video controls playsinline preload="none" poster="videos/es5_aimix.jpg" src="videos/es5_aimix.mp4" aria-label="งานตัวอย่าง AI mix"></video>
-<h2 style="font-size:1rem;margin:0 0 6px">เปิดไทม์ไลน์เสียง · งานตัวอย่าง</h2>
-<video controls playsinline preload="none" poster="videos/es5_sfx.jpg" src="videos/es5_sfx.mp4" aria-label="งานตัวอย่าง เปิดไทม์ไลน์เสียง"></video>
-<h2 style="font-size:1rem;margin:14px 0 6px">ตัวอย่างชุดก่อนหน้า</h2>
-<video controls playsinline preload="none" poster="videos/edit_style_a.jpg" src="videos/edit_style_a.mp4" aria-label="งานตัวอย่าง A"></video>
-<video controls playsinline preload="none" poster="videos/edit_style_b.jpg" src="videos/edit_style_b.mp4" aria-label="งานตัวอย่าง B"></video>
-<video controls playsinline preload="none" poster="videos/edit_style_c.jpg" src="videos/edit_style_c.mp4" aria-label="งานตัวอย่าง C"></video>
-<a href="https://line.me/R/ti/p/@820rbpvy">ทัก LINE สอบถาม</a>
-<a href="./">กลับหน้าแรก</a>
-</main></body></html>
+<header>
+<div class="brand">Mew Story</div>
+<h1>เลือกแนวตัดต่อที่ใช่<br>ให้คลิปของคุณ</h1>
+<p>แตะภาพเพื่อดูตัวอย่าง ฟุตเทจชุดเดียวกันตัดได้หลายแนว (แบบนิทานทำจากภาพนิ่ง)</p>
+<div class="badges"><span>งานตัวอย่าง (ยังไม่ใช่งานลูกค้า)</span><span>ใช้ AI ช่วยผลิต</span></div>
+</header>
+<nav aria-label="กรองตามอารมณ์">
+<button data-mood="all" aria-pressed="true">ทั้งหมด</button>
+<button data-mood="cool" aria-pressed="false">เท่ เข้ม</button>
+<button data-mood="soft" aria-pressed="false">น่ารัก ละมุน</button>
+<button data-mood="fun" aria-pressed="false">สนุก จัดเต็ม</button>
+<button data-mood="show" aria-pressed="false">โชว์เทคนิค</button>
+</nav>
+<div id="grid"></div>
+<p class="how">ชอบแบบไหน ทัก LINE แล้ว<b>แจ้งชื่อแบบ</b>ได้เลย</p>
+<a class="home" href="./">กลับหน้าแรก</a>
+</main>
+<div class="cta"><a href="https://line.me/R/ti/p/@820rbpvy">ทัก LINE สอบถาม</a><div>แจ้งชื่อแบบที่ชอบ เช่น “ดาร์คเท่”</div></div>
+<script>
+// เพิ่มคลิปใหม่: เติม 1 บรรทัด [ไฟล์ใน videos/ (ไม่ใส่นามสกุล มี .mp4 + .jpg), ชื่อแบบ, เหมาะกับ, อารมณ์ cool|soft|fun|show (หลายอันคั่นด้วยเว้นวรรค)]
+var CLIPS=[
+['es5_dark','ดาร์คเท่','เปิดตัว คลิปแนวเข้ม มีพลัง','cool'],
+['es5_samurai','ซามูไร','คอนเทนต์ตัวละคร คลิปเปิดตัวแบบหนัง','cool'],
+['es5_sweet','หวานละมุน','สัตว์เลี้ยง คาเฟ่ ทริปพักผ่อน','soft'],
+['es5_storybook','นิทานภาพนิ่ง','มีแค่รูปถ่าย อยากเล่าเป็นเรื่อง','soft'],
+['es5_maximal','สายเยอะ','คลิปตลก ไวรัล หยุดนิ้วคนดู','fun'],
+['es5_aimix','AI เปลี่ยนฉาก','อยากพาตัวเอกไปฉากใหม่ โชว์ก่อนและหลัง','show fun'],
+['es5_sfx','ไทม์ไลน์เสียง','โชว์เบื้องหลัง คลิปที่เน้นเสียงประกอบ','show'],
+['edit_style_a','สปอร์ตเหลืองจัด','ออกกำลังกาย รีวิวสินค้า ตัดตามจังหวะ','fun cool'],
+['edit_style_b','แมกกาซีนมินิมอล','แฟชั่น แบรนด์ที่อยากดูสุภาพเรียบหรู','soft'],
+['edit_style_c','นีออนย้อนยุค','เพลง อีเวนต์ คอนเทนต์กลางคืน','cool fun']
+];
+var grid=document.getElementById('grid'),current=null;
+function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e}
+function cover(c,box){box.textContent='';box.appendChild(el('img',{src:'videos/'+c[0]+'.jpg',alt:'ภาพปก '+c[1],loading:'lazy'}));var b=el('button',{type:'button','aria-label':'เล่นตัวอย่าง '+c[1]});b.onclick=function(){play(c,box)};box.appendChild(b)}
+function stop(){if(!current)return;var v=current.box.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}cover(current.c,current.box);current=null}
+function play(c,box){stop();var v=el('video',{src:'videos/'+c[0]+'.mp4',poster:'videos/'+c[0]+'.jpg',controls:'',playsinline:'','aria-label':'งานตัวอย่าง '+c[1]});box.textContent='';box.appendChild(v);current={c:c,box:box};v.play().catch(function(){})}
+CLIPS.forEach(function(c){var a=el('article',{'data-mood':c[3]}),m=el('div',{'class':'media'}),i=el('div',{'class':'info'});cover(c,m);i.appendChild(el('h2',{},c[1]));i.appendChild(el('p',{},'เหมาะกับ: '+c[2]));i.appendChild(el('small',{},'งานตัวอย่าง'));a.appendChild(m);a.appendChild(i);grid.appendChild(a)});
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){stop();var m=b.dataset.mood;document.querySelectorAll('nav button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});grid.querySelectorAll('article').forEach(function(a){a.hidden=m!=='all'&&a.dataset.mood.split(' ').indexOf(m)<0})}});
+</script>
+</body></html>
