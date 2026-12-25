@@ -34,6 +34,15 @@ article[hidden]{display:none}
 .cta{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:8px 12px 10px;background:rgba(11,16,32,.96);border-top:1px solid #2c365f;text-align:center}
 .cta a{display:block;max-width:420px;margin:0 auto;padding:11px;border-radius:12px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
 .cta div{font-size:.75rem;color:#b9c2da;margin-top:4px}
+.tiers{display:grid;gap:8px;margin:2px 0 8px}
+@media(min-width:640px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tiers div{background:#141b34;border:1px solid #2c365f;border-radius:14px;padding:10px 12px;text-align:center}
+.tiers h2{margin:0;font-size:1rem}
+.tiers strong{display:block;font-size:1.35rem;color:#fbbf24}
+.tiers p{margin:2px 0 0;font-size:.82rem;color:#b9c2da}
+.note{margin:0 0 8px;text-align:center;font-size:.82rem;color:#b9c2da}
+.info .price{margin:6px 0 0;font-size:.85rem;font-weight:700;color:#fff}
+.info small{display:block}
 </style></head>
 <body><main>
 <header>
@@ -42,6 +51,12 @@ article[hidden]{display:none}
 <p>แตะภาพเพื่อดูตัวอย่าง หลายแบบใช้ฟุตเทจชุดเดียวกันตัดได้หลายแนว (แบบนิทานทำจากภาพนิ่ง)</p>
 <div class="badges"><span>งานตัวอย่าง (ยังไม่ใช่งานลูกค้า)</span><span>ใช้ AI ช่วยผลิต</span></div>
 </header>
+<section class="tiers" aria-label="ระดับและราคา">
+<div><h2>พื้นฐาน</h2><strong>199 บาท</strong><p>ตัด ซับ เพลง<br>แก้ฟรี 1 ครั้ง</p></div>
+<div><h2>มาตรฐาน</h2><strong>390 บาท</strong><p>เพิ่มซับเด้ง เอฟเฟกต์เสียง ปรับสี<br>แก้ฟรี 2 ครั้ง</p></div>
+<div><h2>พรีเมียม</h2><strong>790 บาท</strong><p>เพิ่มกราฟิกเคลื่อนไหว เลเยอร์หน้า-หลัง เปลี่ยนฉาก<br>แก้ฟรี 2 ครั้ง</p></div>
+</section>
+<p class="note"><b>แพ็กมาตรฐาน 10 คลิป 3,500 บาท</b><br>ราคาต่อคลิปสั้นไม่เกิน 1 นาที ลูกค้าส่งฟุตเทจมาเอง (ไม่รวมถ่ายทำ)</p>
 <nav aria-label="กรองตามอารมณ์">
 <button data-mood="all" aria-pressed="true">ทั้งหมด</button>
 <button data-mood="cool" aria-pressed="false">เท่ เข้ม</button>
@@ -86,12 +101,14 @@ var CLIPS=[
 ['edit_style_b','แมกกาซีนมินิมอล','แฟชั่น แบรนด์ที่อยากดูสุภาพเรียบหรู','soft'],
 ['edit_style_c','นีออนย้อนยุค','เพลง อีเวนต์ คอนเทนต์กลางคืน','cool fun']
 ];
+var BASIC=['คลีนมินิมอล','หวานละมุน','นิทานภาพนิ่ง','รีวิวของใช้','แนะนำที่พัก','แมกกาซีนมินิมอล'],PREMIUM=['ตัวอักษรเร็วตรงเสียง','ซามูไร','สายเยอะ','AI เปลี่ยนฉาก','หลอนลุ้น','ไทม์ไลน์เสียง','เปิดตัวสินค้าแบบโฆษณา','กราฟิกข้อมูลเคลื่อนไหว'];
+function tier(n){return BASIC.indexOf(n)>=0?'พื้นฐาน · 199 บาท':PREMIUM.indexOf(n)>=0?'พรีเมียม · 790 บาท':'มาตรฐาน · 390 บาท'}
 var grid=document.getElementById('grid'),current=null;
 function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e}
 function cover(c,box){box.textContent='';box.appendChild(el('img',{src:'videos/'+c[0]+'.jpg?v=2',alt:'ภาพปก '+c[1],loading:'lazy'}));var b=el('button',{type:'button','aria-label':'เล่นตัวอย่าง '+c[1]});b.onclick=function(){play(c,box)};box.appendChild(b)}
 function stop(){if(!current)return;var v=current.box.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}cover(current.c,current.box);current=null}
 function play(c,box){stop();var v=el('video',{src:'videos/'+c[0]+'.mp4?v=2',poster:'videos/'+c[0]+'.jpg?v=2',controls:'',playsinline:'','aria-label':'งานตัวอย่าง '+c[1]});box.textContent='';box.appendChild(v);current={c:c,box:box};v.play().catch(function(){})}
-CLIPS.forEach(function(c){var a=el('article',{'data-mood':c[3]}),m=el('div',{'class':'media'}),i=el('div',{'class':'info'});cover(c,m);i.appendChild(el('h2',{},c[1]));i.appendChild(el('p',{},'เหมาะกับ: '+c[2]));i.appendChild(el('small',{},'งานตัวอย่าง'+(c[4]?' · '+c[4]:'')));a.appendChild(m);a.appendChild(i);grid.appendChild(a)});
+CLIPS.forEach(function(c){var a=el('article',{'data-mood':c[3]}),m=el('div',{'class':'media'}),i=el('div',{'class':'info'});cover(c,m);i.appendChild(el('h2',{},c[1]));i.appendChild(el('p',{},'เหมาะกับ: '+c[2]));i.appendChild(el('p',{'class':'price'},tier(c[1])));i.appendChild(el('small',{},'งานตัวอย่าง'+(c[4]?' · '+c[4]:'')));a.appendChild(m);a.appendChild(i);grid.appendChild(a)});
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){stop();var m=b.dataset.mood;document.querySelectorAll('nav button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});grid.querySelectorAll('article').forEach(function(a){a.hidden=m!=='all'&&a.dataset.mood.split(' ').indexOf(m)<0})}});
 </script>
 </body></html>
