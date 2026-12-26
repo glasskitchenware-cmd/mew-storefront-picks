@@ -72,8 +72,8 @@ html{scroll-behavior:smooth}
 
 <nav class="hub" aria-label="ทางลัด">
   <a href="https://www.youtube.com/watch?v=mnlQLKnDbSI">🕯️ ดูเรื่องผีบ้านยายรวดเดียวจบ<small>รวม 3 เรื่องในคลิปเดียว ฟังยาวก่อนนอน</small></a>
-  <a href="https://store.line.me/stickershop/author/6819624/th">🎨 สติกเกอร์ LINE แก๊งน้องมิว<small>เลือกตัวที่ใช่ไว้ส่งหาคนที่บ้าน</small></a>
-  <a href="#things">🛒 ของใช้จริงที่น้องมิวเลือก<small>ของใช้ในบ้านแบบเดียวกับชีวิตประจำวัน</small></a>
+  <a href="https://store.line.me/stickershop/author/6819624/th">🎨 สติกเกอร์ LINE แก๊งน้องมิว<small>ดูชุดที่เปิดขายแล้วใน LINE STORE</small></a>
+  <a href="#things">🛒 ของใช้จริงที่น้องมิวเลือก<small>เลือกของใช้ในบ้านและของสำหรับแมวที่ Shopee</small></a>
   <a href="edit-booking.html">✂️ จ้างตัดต่อคลิปสั้น<small>ลูกค้าใหม่ คลิปแรกระดับพื้นฐาน ฿149 · ดูตัวอย่างและคิดราคา</small></a>
 </nav>
 
@@ -129,9 +129,11 @@ document.querySelector('#clip button').onclick = function () {
 
 </main>
 <script>
-// เติมเฉพาะสินค้าที่ตรวจลิงก์และผ่านเกณฑ์ภายในแล้ว สูงสุด 6 ชิ้น: {name, use, url, image?}
+// เติมเฉพาะสินค้าที่ตรวจลิงก์และผ่านเกณฑ์ภายในแล้ว สูงสุด 40 ชิ้น: {name, use, url, image?}
 // ห้ามใส่ราคาตายตัวหรือตัวเลขค่าคอม
 var PRODUCTS = [
+  {name: 'P&P Pet Bag กระเป๋าเป้ใส่แมวและสุนัข', use: 'พาน้องไปหาหมอหรือกลับบ้านยาย เช็กขนาดกระเป๋าก่อนเลือก', url: 'https://s.shopee.co.th/5Av7z9yV9S'},
+  {name: 'รังไก่ไข่แบบมีฝาปิดและช่องระบายอากาศ', use: 'สำหรับมุมเลี้ยงไก่ที่บ้านยาย มี 3 ขนาดให้เลือก', url: 'https://s.shopee.co.th/1qeg14MLRp'},
 {name: 'P&P พลั่วตักทรายแมว', use: 'ของใช้สำหรับกระบะทรายแมว', url: 'https://s.shopee.co.th/3LTOLMJxYm'},
 {name: 'P&P ผ้าเปียกเช็ดทำความสะอาดสัตว์เลี้ยง 80 แผ่น', use: 'เช็ดทำความสะอาดสัตว์เลี้ยง', url: 'https://s.shopee.co.th/60U9WRRqPG'},
 {name: 'Taili ถุงเก็บสูญญากาศ 3D แบบไม่ต้องใช้ปั๊ม', use: 'เก็บผ้านวมและเสื้อผ้า', url: 'https://s.shopee.co.th/4B2VKw2vUM'},
@@ -153,14 +155,14 @@ var box = document.getElementById('products');
 document.getElementById('ad').hidden = !PRODUCTS.length; // ป้ายโฆษณาแสดงเมื่อมีลิงก์ affiliate
 if (!PRODUCTS.length) box.innerHTML = '<div class="card">กำลังคัดของชุดใหม่<p class="muted">จะขึ้นเมื่อตรวจสินค้าและลิงก์แล้ว</p></div>';
 PRODUCTS.slice(0, 40).forEach(function (p) {
-  var c = document.createElement('div'); c.className = 'card'; c.dataset.cat = /แมว|สัตว์เลี้ยง/.test(p.name) ? 'แมว' : /ไฟ/.test(p.name) ? 'ไฟ' : /น้ำยา|ผงขจัด/.test(p.name) ? 'ทำความสะอาด' : 'จัดบ้านและครัว';
+  var c = document.createElement('div'); c.className = 'card'; c.dataset.cat = /รังไก่/.test(p.name) ? 'เลี้ยงไก่' : /แมว|สัตว์เลี้ยง/.test(p.name) ? 'แมว' : /ไฟ/.test(p.name) ? 'ไฟ' : /น้ำยา|ผงขจัด/.test(p.name) ? 'ทำความสะอาด' : 'จัดบ้านและครัว';
   if (p.image) { var i = document.createElement('img'); i.src = p.image; i.alt = p.name; i.style.cssText = 'width:100%;border-radius:10px'; c.appendChild(i); }
   var n = document.createElement('div'); n.textContent = p.name; c.appendChild(n);
   var u = document.createElement('p'); u.className = 'muted'; u.textContent = p.use; c.appendChild(u);
   var a = document.createElement('a'); a.className = 'btn main'; a.href = p.url; a.rel = 'sponsored noopener'; a.textContent = 'ดูที่ Shopee'; c.appendChild(a);
   box.appendChild(c);
 });
-['ทั้งหมด', 'แมว', 'ไฟ', 'จัดบ้านและครัว', 'ทำความสะอาด'].forEach(function (k, n) {
+['ทั้งหมด', 'แมว', 'ไฟ', 'จัดบ้านและครัว', 'ทำความสะอาด', 'เลี้ยงไก่'].forEach(function (k, n) {
   var b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', !n);
   b.onclick = function () {
     [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); });
