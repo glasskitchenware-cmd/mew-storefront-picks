@@ -49,11 +49,19 @@ html{scroll-behavior:smooth}
 .pick{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;margin-bottom:10px;text-decoration:none;color:#fff}
 .pick i{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:14px;background:#312e81;display:flex;align-items:center;justify-content:center}
 .pick b{display:block}.pick small{display:block;color:#cbd5e1}.pick em{font-style:normal;color:#c4b5fd;font-size:14px;font-weight:700}
+.kit-badge{display:inline-block;background:#fde68a;color:#422006;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.kit-title{margin:0 0 6px;font-size:18px;color:#fff;line-height:1.4}
+.kit-price{margin:0 0 12px;font-size:16px;color:#fde68a;font-weight:700}
+.kit-price del{color:#94a3b8;font-weight:400;font-size:14px;margin-left:6px}
+.kit-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kit-imgs img{width:100%;height:auto;border-radius:10px;display:block;border:1px solid #334155}
+.kit-list{margin:0 0 14px;padding-left:18px;color:#cbd5e1;font-size:14px}
+.kit-list li{margin-bottom:4px}
 #products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #products .card{display:flex;flex-direction:column;padding:12px;font-size:14px}
 #products .card .btn{margin-top:auto;padding:11px 6px}
 #products .muted{margin-bottom:10px;font-size:13px}
-@media(max-width:340px){#products{grid-template-columns:1fr}}
+@media(max-width:340px){#products,.kit-imgs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -67,7 +75,7 @@ html{scroll-behavior:smooth}
 </header>
 
 <nav class="bar" aria-label="เมนูหน้า">
-  <a href="#match">🕯️ เข้ากับคลิป</a><a href="#latest">▶ คลิปล่าสุด</a><a href="#things">🛒 ของใช้</a><a href="#line">🎨 สติกเกอร์</a><a href="#edit">✂️ ตัดต่อ</a>
+  <a href="#digital">📦 ชุดแม่ค้า 2027</a><a href="#match">🕯️ เข้ากับคลิป</a><a href="#latest">▶ คลิปล่าสุด</a><a href="#things">🛒 ของใช้</a><a href="#line">🎨 สติกเกอร์</a><a href="#edit">✂️ ตัดต่อ</a>
 </nav>
 
 <nav class="hub" aria-label="ทางลัด">
@@ -76,6 +84,24 @@ html{scroll-behavior:smooth}
   <a href="#things">🛒 ของใช้จริง & ของดีแบรนด์ไทย Thaimart+Shopee<small>เลื่อนไปของใช้ในบ้านและของสำหรับแมวที่ลิงก์ยืนยันแล้ว</small></a>
   <a href="edit-booking.html">✂️ จ้างตัดต่อเริ่ม ฿149<small>ลูกค้าใหม่ คลิปแรกระดับพื้นฐาน · ดูตัวอย่างและคิดราคา</small></a>
 </nav>
+
+<h2 id="digital">สินค้าดิจิทัลพร้อมใช้</h2>
+<div class="card">
+  <span class="kit-badge">เปิดขายใหม่ · 3 ชิ้นพร้อมใช้ + ZIP</span>
+  <h3 class="kit-title">ชุดคุมสต็อก + คำนวณกำไร-ต้นทุนแฝง แม่ค้าออนไลน์ 2027 (Done-For-You Kit)</h3>
+  <p class="kit-price">ราคาเปิดตัว 99฿ <del>ปกติ 149฿</del></p>
+  <div class="kit-imgs">
+    <img src="assets/digital_done_kit_2027_cover.png" alt="ปกชุดคุมสต็อกและคำนวณกำไรแม่ค้าออนไลน์ 2027" loading="lazy">
+    <img src="assets/digital_done_kit_2027_inside.png" alt="ตัวอย่างไฟล์ด้านในชุดคุมสต็อกและคำนวณกำไร 2027" loading="lazy">
+  </div>
+  <ul class="kit-list">
+    <li>เช็กลิสต์ต้นทุนแฝงแพลตฟอร์ม 2027 (PDF/HTML)</li>
+    <li>แอปคำนวณกำไรสุทธิ-คุมสต็อกออฟไลน์ (HTML+CSV สูตรจริง)</li>
+    <li>เทมเพลตป้ายโปรโมต / การ์ดสรุปยอด / ป้ายราคา PNG พื้นใส 3 ชิ้น</li>
+  </ul>
+  <p class="muted" style="margin:0 0 12px">รับไฟล์ ZIP (REV_DONE_KIT_2027_PACKAGE.zip) ดาวน์โหลดใช้งานได้ทันที</p>
+  <a class="btn main" href="https://line.me/R/ti/p/@820rbpvy">ทัก LINE OA @820rbpvy · พิมพ์ "ชุดแม่ค้า 2027"</a>
+</div>
 
 <h2 id="match">คืนนี้บ้านยาย และบ้านมีแมว</h2>
 <a class="card pick" rel="sponsored noopener" href="https://s.shopee.co.th/A00IHgONh6"><i aria-hidden="true">💡</i><span><b>หลอดไฟเซ็นเซอร์แสง Eve Lighting 13W</b><small>ไฟหน้าบ้านติดเองตอนมืด</small><em>ดูที่ Shopee ›</em></span></a>
