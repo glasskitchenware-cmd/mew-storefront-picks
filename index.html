@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mew Story · เรื่องผีไทย ของใช้ และสติกเกอร์</title>
-<meta name="description" content="Mew Story: เรื่องผีไทยสั้น ๆ ก่อนนอน ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว">
+<title>Mew Story · เรื่องผีไทย ของใช้ สติกเกอร์ และบริการตัดต่อ</title>
+<meta name="description" content="Mew Story: เรื่องผีไทยสั้น ๆ ก่อนนอน สินค้าดิจิทัล 2027 บริการรับตัดต่อคลิปสั้น ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mew Story">
-<meta property="og:title" content="Mew Story · เรื่องผีไทย ของใช้ และสติกเกอร์">
-<meta property="og:description" content="เรื่องผีไทยก่อนนอน ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว">
+<meta property="og:title" content="Mew Story · เรื่องผีไทย ของใช้ สติกเกอร์ และบริการตัดต่อ">
+<meta property="og:description" content="เรื่องผีไทยก่อนนอน แค็ตตาล็อกสินค้าดิจิทัล 2027 บริการตัดต่อ ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว">
 <meta property="og:url" content="https://glasskitchenware-cmd.github.io/mew-storefront-picks/">
 <meta property="og:image" content="https://glasskitchenware-cmd.github.io/mew-storefront-picks/winter_cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,21 +33,26 @@ h2{font-size:19px;color:#fff;margin:28px 0 10px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 a.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px 8px;border-radius:12px;background:#1e293b;color:#fff;border:1px solid #334155}
 a.btn.main{background:#a78bfa;color:#1e1b4b;border-color:#a78bfa}
+a.btn.gold{background:#fde68a;color:#422006;border-color:#fde68a}
 .card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px}
+.card.stack{margin-top:12px}
+.card.hl{border-color:#fde68a}
 .muted{color:#94a3b8;font-size:14px;margin:4px 0 0}
 footer{text-align:center;font-size:12px;color:#64748b;margin-top:34px}
 footer a{color:#64748b}
 .hub{display:grid;gap:10px;margin-top:6px}
 .hub a{display:block;text-decoration:none;color:#fff;background:#1e293b;border:1px solid #475569;border-radius:14px;padding:14px 16px;font-weight:700;font-size:17px}
+.hub a.hl{border-color:#fde68a}
 .hub a small{display:block;font-weight:400;font-size:13px;color:#94a3b8}
 h2{scroll-margin-top:64px}
 html{scroll-behavior:smooth}
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:9px 0;background:#0f172a}
-.bar a,.filter button{flex:0 0 auto;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#fff;text-decoration:none;font:inherit;font-size:14px}
+.bar a,.filter button{flex:0 0 auto;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#fff;text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
 .filter{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
 .filter button[aria-pressed="true"]{background:#fde68a;color:#422006;border-color:#fde68a}
 .pick{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;margin-bottom:10px;text-decoration:none;color:#fff}
 .pick i{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:14px;background:#312e81;display:flex;align-items:center;justify-content:center}
+.pick img{width:56px;height:56px;object-fit:cover;border-radius:12px;display:block;border:1px solid #fde68a}
 .pick b{display:block}.pick small{display:block;color:#cbd5e1}.pick em{font-style:normal;color:#c4b5fd;font-size:14px;font-weight:700}
 .kit-badge{display:inline-block;background:#fde68a;color:#422006;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px}
 .kit-title{margin:0 0 6px;font-size:18px;color:#fff;line-height:1.4}
@@ -55,6 +60,7 @@ html{scroll-behavior:smooth}
 .kit-price del{color:#94a3b8;font-weight:400;font-size:14px;margin-left:6px}
 .kit-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .kit-imgs img{width:100%;height:auto;border-radius:10px;display:block;border:1px solid #334155}
+.edit-hero{width:100%;max-width:260px;height:auto;border-radius:12px;display:block;margin:0 auto 12px;border:1px solid #334155}
 .kit-list{margin:0 0 14px;padding-left:18px;color:#cbd5e1;font-size:14px}
 .kit-list li{margin-bottom:4px}
 #products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -64,7 +70,7 @@ html{scroll-behavior:smooth}
 .newclip{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;margin-bottom:10px;text-decoration:none;color:#fff}
 .newclip img{width:120px;height:auto;border-radius:10px;display:block}
 .newclip b{display:block}.newclip small{display:block;color:#cbd5e1}
-.aibadge{display:inline-block;background:#fef3c7;color:#713f12;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px}
+.aibadge{display:inline-block;background:#fef3c7;color:#713f12;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px;margin-bottom:10px}
 @media(max-width:340px){#products,.kit-imgs{grid-template-columns:1fr}}
 </style>
 </head>
@@ -75,23 +81,72 @@ html{scroll-behavior:smooth}
   <img class="cover" src="winter_cover.jpg" alt="แก๊งน้องมิว ฤดูหนาว">
   <img class="face" src="winter_profile.jpg" alt="น้องมิวและแก๊ง">
   <h1>Mew Story</h1>
-  <p>เรื่องผีไทย ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว</p>
+  <p>เรื่องผีไทย สินค้าดิจิทัล 2027 รับตัดต่อ ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว</p>
 </header>
 
 <nav class="bar" aria-label="เมนูหน้า">
-  <a href="#digital">📦 ชุดแม่ค้า 2027</a><a href="#match">🕯️ เข้ากับคลิป</a><a href="#latest">▶ คลิปล่าสุด</a><a href="#things">🛒 ของใช้</a><a href="#line">🎨 สติกเกอร์</a><a href="#edit">✂️ ตัดต่อ</a>
+  <a href="#digital">📦 ดิจิทัล 2027</a><a href="#line">🎉 สติกเกอร์ LINE</a><a href="#edit">✂️ ตัดต่อ</a><a href="#latest">▶ คลิปล่าสุด</a><a href="#things">🛒 ของใช้</a><a href="#match">🕯️ เข้ากับคลิป</a>
 </nav>
 
 <nav class="hub" aria-label="ทางลัด">
+  <a class="hl" href="https://glasskitchenware-cmd.github.io/mew-revenue-hub/" target="_blank" rel="noopener">✨ แค็ตตาล็อกทำเงิน 2027 (หน้าเดียวครบ)<small>สติกเกอร์ปีใหม่ · รับตัดต่อ · Canva ตรุษจีน · ชีตคำนวณกำไร · ของดีคัดแล้ว</small></a>
+  <a href="https://line.me/S/sticker/38794911" target="_blank" rel="noopener">🎉 สติกเกอร์ LINE แก๊งน้องมิว สวัสดีปีใหม่ 16<small>เปิดขายแล้ววันนี้ · ส่งอวยพรทั้งแก๊งใน LINE STORE</small></a>
+  <a href="edit-booking.html">✂️ จ้างตัดต่อเริ่ม ฿149 · โปร 5 คลิป ฿1,690<small>ลูกค้าใหม่พื้นฐานคลิปแรก ฿149 · โปร ม.ค. 2027 มาตรฐาน 5 คลิป ฿1,690</small></a>
   <a href="https://www.youtube.com/watch?v=mnlQLKnDbSI">🕯️ YouTube ดูรวดเดียว<small>รวม 3 เรื่องในคลิปเดียว ฟังยาวก่อนนอน</small></a>
-  <a href="https://store.line.me/stickershop/author/6819624/th">🎨 ร้านสติกเกอร์ LINE ชุดเปิดขายแล้ว<small>ดูชุดที่เปิดขายแล้วใน LINE STORE</small></a>
-  <a href="#things">🛒 ของใช้จริง & ของดีแบรนด์ไทย Thaimart+Shopee<small>เลื่อนไปของใช้ในบ้านและของสำหรับแมวที่ลิงก์ยืนยันแล้ว</small></a>
-  <a href="edit-booking.html">✂️ จ้างตัดต่อเริ่ม ฿149<small>ลูกค้าใหม่ คลิปแรกระดับพื้นฐาน · ดูตัวอย่างและคิดราคา</small></a>
+  <a href="#things">🛒 ของใช้จริง &amp; ของดีคัดแล้ว Shopee<small>เลื่อนไปของใช้ในบ้าน ของกิน และของสำหรับแมวที่ลิงก์ยืนยันแล้ว</small></a>
 </nav>
 
-<h2 id="digital">สินค้าดิจิทัลพร้อมใช้</h2>
-<div class="card">
-  <span class="kit-badge">เปิดขายใหม่ · 3 ชิ้นพร้อมใช้ + ZIP</span>
+<h2 id="digital">สินค้าดิจิทัลพร้อมใช้ (อัปเดต 1 ม.ค. 2027)</h2>
+
+<div class="card hl">
+  <span class="kit-badge">โปรคุ้มสุด ม.ค. 2027 · ประหยัด 49฿</span>
+  <h3 class="kit-title">โปรแพ็กคู่ร้านค้า 2027: เทมเพลตตรุษจีน Canva SKU02 + ชีตคำนวณกำไร-สต็อก (.xlsx)</h3>
+  <p class="kit-price">299฿ <del>ปกติ 348฿</del></p>
+  <ul class="kit-list">
+    <li>ได้ครบแพ็กเทมเพลตตรุษจีน + ต้นปี 2027 Canva ฟรี 100% (6 แบบ 21 ไฟล์ + ตัวแก้ไขออฟไลน์ + คู่มือ)</li>
+    <li>ได้ครบไฟล์ชีตคำนวณต้นทุน-กำไรสุทธิ-จุดคุ้มทุน-เตือนสต็อก 2027 (<code>Shop_Profit_Stock_2027.xlsx</code> 3 ชีตสูตรอัตโนมัติ)</li>
+    <li>จ่ายครั้งเดียว รับไฟล์ใช้งานได้ตลอดชีพ ไม่มีรายเดือน</li>
+  </ul>
+  <div class="row">
+    <a class="btn gold" href="https://line.me/R/ti/p/@820rbpvy" target="_blank" rel="noopener">ทัก LINE พิมพ์ "แพ็กคู่"</a>
+    <a class="btn" href="https://www.facebook.com/profile.php?id=61595104552116" target="_blank" rel="noopener">ทักแชตเพจ FB</a>
+  </div>
+</div>
+
+<div class="card stack">
+  <span class="kit-badge">ใหม่ 1 ม.ค. 2027 · 6 แบบ 21 ไฟล์ + คู่มือ</span>
+  <h3 class="kit-title">แพ็กเทมเพลตป้ายโปร &amp; เมนูตรุษจีน Canva ฟรี 100% (SKU02)</h3>
+  <p class="kit-price">199฿</p>
+  <div class="kit-imgs">
+    <img src="https://glasskitchenware-cmd.github.io/mew-revenue-hub/assets/PROMO_01_HERO_COVER_4x5.png" alt="ปกชุดเทมเพลตโปรตรุษจีน Canva SKU02" loading="lazy">
+    <img src="https://glasskitchenware-cmd.github.io/mew-revenue-hub/assets/PROMO_02_WHATS_INSIDE_4x5.png" alt="ตัวอย่างเทมเพลต 6 แบบในชุด SKU02" loading="lazy">
+  </div>
+  <ul class="kit-list">
+    <li>ป้ายโปร 4:5 (2 สไตล์), สตอรี่ Flash Sale 9:16 (2 สไตล์), เมนูหน้าร้าน 4:5, การ์ดขอบคุณพร้อมช่อง QR</li>
+    <li>ไฟล์ SVG + PNG พื้นใส (ไม่ติด Canva Pro) + ตัวแก้ไขออฟไลน์ HTML + คู่มือไทย 1 หน้า</li>
+  </ul>
+  <div class="row">
+    <a class="btn main" href="https://line.me/R/ti/p/@820rbpvy" target="_blank" rel="noopener">ทัก LINE พิมพ์ "ตรุษจีน"</a>
+    <a class="btn" href="https://glasskitchenware-cmd.github.io/mew-revenue-hub/#canva" target="_blank" rel="noopener">ดูรายละเอียดเต็ม</a>
+  </div>
+</div>
+
+<div class="card stack">
+  <span class="kit-badge">ใหม่ 1 ม.ค. 2027 · ไฟล์ .xlsx สูตรอัตโนมัติ</span>
+  <h3 class="kit-title">ชีตคำนวณต้นทุน-กำไรสุทธิ-คุมสต็อก 2027</h3>
+  <p class="kit-price">149฿</p>
+  <ul class="kit-list">
+    <li>คำนวณต้นทุน ค่าส่ง ค่าธรรมเนียมแพลตฟอร์ม กำไรสุทธิ และจุดคุ้มทุนอัตโนมัติ</li>
+    <li>ตารางคุมสต็อกพร้อมแจ้งเตือนของใกล้หมด เปิดใช้ได้ทั้ง Excel และ Google Sheets</li>
+  </ul>
+  <div class="row">
+    <a class="btn main" href="https://line.me/R/ti/p/@820rbpvy" target="_blank" rel="noopener">ทัก LINE พิมพ์ "ดูชีต"</a>
+    <a class="btn" href="https://glasskitchenware-cmd.github.io/mew-revenue-hub/#sheet" target="_blank" rel="noopener">ดูโครงสร้างชีต</a>
+  </div>
+</div>
+
+<div class="card stack">
+  <span class="kit-badge">ชุดยอดนิยม · 3 ชิ้นพร้อมใช้ + ZIP</span>
   <h3 class="kit-title">ชุดคุมสต็อก + คำนวณกำไร-ต้นทุนแฝง แม่ค้าออนไลน์ 2027 (Done-For-You Kit)</h3>
   <p class="kit-price">ราคาเปิดตัว 99฿ <del>ปกติ 149฿</del></p>
   <div class="kit-imgs">
@@ -103,8 +158,12 @@ html{scroll-behavior:smooth}
     <li>แอปคำนวณกำไรสุทธิ-คุมสต็อกออฟไลน์ (HTML+CSV สูตรจริง)</li>
     <li>เทมเพลตป้ายโปรโมต / การ์ดสรุปยอด / ป้ายราคา PNG พื้นใส 3 ชิ้น</li>
   </ul>
-  <p class="muted" style="margin:0 0 12px">รับไฟล์ ZIP (REV_DONE_KIT_2027_PACKAGE.zip) ดาวน์โหลดใช้งานได้ทันที</p>
-  <a class="btn main" href="https://line.me/R/ti/p/@820rbpvy">ทัก LINE OA @820rbpvy · พิมพ์ "ชุดแม่ค้า 2027"</a>
+  <p class="muted" style="margin:0 0 12px">รับไฟล์ ZIP (REV_DONE_KIT_2027_PACKAGE_V3.1.zip) ดาวน์โหลดใช้งานได้ทันที</p>
+  <a class="btn main" href="https://line.me/R/ti/p/@820rbpvy" target="_blank" rel="noopener">ทัก LINE OA @820rbpvy · พิมพ์ "ชุดแม่ค้า 2027"</a>
+</div>
+
+<div class="row" style="grid-template-columns:1fr">
+  <a class="btn" href="https://glasskitchenware-cmd.github.io/mew-revenue-hub/" target="_blank" rel="noopener">เปิดแค็ตตาล็อกทำเงิน 2027 หน้าเดียวครบ (mew-revenue-hub) ›</a>
 </div>
 
 <h2 id="match">คืนนี้บ้านยาย และบ้านมีแมว</h2>
@@ -114,6 +173,7 @@ html{scroll-behavior:smooth}
 
 <h2 id="latest">คลิปล่าสุด</h2>
 <span class="aibadge">🤖 ป้าย AI: คลิปด้านล่างนี้ใช้ AI ช่วยสร้าง</span>
+<a class="card newclip" href="https://youtu.be/2ZtkA2b5xZw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/2ZtkA2b5xZw/hqdefault.jpg" alt="ตะเกียงข้างเมรุ (รวม 4 ตอนจบ · ดูรวดเดียว)" loading="lazy"><span><b>ตะเกียงข้างเมรุ (รวม 4 ตอนจบ · ดูรวดเดียว)</b><small>อัปเดต 1 ม.ค. 2027 · เรื่องผีบ้านยาย · ดูบน YouTube ›</small></span></a>
 <a class="card newclip" href="https://youtube.com/shorts/OiBuvB3OxIg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/OiBuvB3OxIg/oar2.jpg" alt="เพลงกล่อมที่แม่ไม่ลืม EP.1" loading="lazy"><span><b>เพลงกล่อมที่แม่ไม่ลืม EP.1</b><small>เพลงแก๊งน้องมิว · ดูบน YouTube Shorts ›</small></span></a>
 <a class="card newclip" href="https://youtube.com/shorts/bvtxx7Qo6Z8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/bvtxx7Qo6Z8/oar2.jpg" alt="เพลงกล่อมที่แม่ไม่ลืม EP.2" loading="lazy"><span><b>เพลงกล่อมที่แม่ไม่ลืม EP.2</b><small>เพลงแก๊งน้องมิว · ดูบน YouTube Shorts ›</small></span></a>
 <a class="card newclip" href="https://youtube.com/shorts/9n5QTfsWlNo" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/9n5QTfsWlNo/oar2.jpg" alt="เพลงกล่อมที่แม่ไม่ลืม EP.3" loading="lazy"><span><b>เพลงกล่อมที่แม่ไม่ลืม EP.3</b><small>เพลงแก๊งน้องมิว · ดูบน YouTube Shorts ›</small></span></a>
@@ -143,25 +203,57 @@ document.querySelector('#clip button').onclick = function () {
 <div class="filter" id="filter"></div>
 <div id="products"></div>
 
-<h2 id="line">สติกเกอร์และธีม LINE</h2>
-<div class="card">แก๊งน้องมิว ทูน่า สลิด และเพื่อนๆ
+<h2 id="line">สติกเกอร์ อิโมจิ และธีม LINE (เปิดขายแล้ว)</h2>
+<a class="card pick hl" href="https://line.me/S/sticker/38794911" target="_blank" rel="noopener">
+  <img src="https://glasskitchenware-cmd.github.io/mew-revenue-hub/assets/setA_post_1080x1350.png" alt="สติกเกอร์แก๊งน้องมิว สวัสดีปีใหม่ 16" loading="lazy">
+  <span><b>แก๊งน้องมิว สวัสดีปีใหม่ 16 (สติกเกอร์ 16 ลาย)</b><small>ชุดเด่นรับปีใหม่ 2027 · ส่งอวยพรทั้งแก๊ง</small><em>เปิดใน LINE STORE ›</em></span>
+</a>
+<a class="card pick" href="https://line.me/S/sticker/39034050" target="_blank" rel="noopener">
+  <i aria-hidden="true">💌</i>
+  <span><b>แก๊งน้องมิว บอกรักวาเลนไทน์ 16</b><small>สติกเกอร์ 16 ลาย · เปิดขายแล้ว</small><em>เปิดใน LINE STORE ›</em></span>
+</a>
+<a class="card pick" href="https://line.me/S/emoji/?id=6b2c7d82736270622ad5539a" target="_blank" rel="noopener">
+  <i aria-hidden="true">🧧</i>
+  <span><b>Mew Gang CNY Red Envelope Emoji 16</b><small>อิโมจิอั่งเปาตรุษจีน 16 ลาย · เปิดขายแล้ว</small><em>เปิดใน LINE STORE ›</em></span>
+</a>
+<a class="card pick" href="https://line.me/S/emoji/?id=6b2c7d7b547d7a2c8eca604b" target="_blank" rel="noopener">
+  <i aria-hidden="true">🐾</i>
+  <span><b>Mew Gang Sweet Love Emoji 16</b><small>อิโมจิแก๊งน้องมิว 16 ลาย · เปิดขายแล้ว</small><em>เปิดใน LINE STORE ›</em></span>
+</a>
+<a class="card pick" href="https://line.me/S/shop/theme/detail?id=e4156ff9-1db2-4972-96d1-4c2e43e52bfe" target="_blank" rel="noopener">
+  <i aria-hidden="true">🌙</i>
+  <span><b>Nong Mew Gang Cozy New Year 2027 (ธีม LINE)</b><small>ธีมแชตต้อนรับปีใหม่ · เปิดขายแล้ว</small><em>เปิดใน LINE STORE ›</em></span>
+</a>
+<div class="card">แก๊งน้องมิว ทูน่า สลิด และเพื่อนๆ (ดูครบทุกชุด)
   <p class="chips">ซีรีส์: น้องมิวคุยงาน · ทูน่า · น้องมิวทุกวัน · แก๊งน้องมิวเทศกาล</p>
   <div class="row">
-    <a class="btn main" href="https://store.line.me/stickershop/author/6819624/th">สติกเกอร์ · อิโมจิ</a>
-    <a class="btn" href="https://store.line.me/themeshop/author/13275457/th">ธีม</a>
+    <a class="btn main" href="https://store.line.me/stickershop/author/6819624/th" target="_blank" rel="noopener">สติกเกอร์ · อิโมจิทั้งหมด</a>
+    <a class="btn" href="https://store.line.me/themeshop/author/13275457/th" target="_blank" rel="noopener">ธีมทั้งหมด</a>
   </div>
 </div>
 
-<h2 id="edit">บริการตัดต่อคลิปสั้น</h2>
-<div class="card">
-  <p style="margin:0">ดูตัวอย่างงานและคิดราคาเองได้ · ลูกค้าใหม่ คลิปแรกระดับพื้นฐาน ฿149</p>
-  <div class="row"><a class="btn main" href="edit-booking.html">ดูตัวอย่าง + ราคา</a><a class="btn" href="https://line.me/R/ti/p/@820rbpvy">ทัก LINE สอบถาม</a></div>
+<h2 id="edit">บริการรับตัดต่อคลิปสั้น 9:16 (Before/After)</h2>
+<div class="card hl">
+  <span class="kit-badge">งานตัวอย่าง (ยังไม่ใช่งานลูกค้า) · โปร ม.ค. 2027</span>
+  <img class="edit-hero" src="https://glasskitchenware-cmd.github.io/mew-revenue-hub/assets/setB_cover_1080x1920.png" alt="ตัวอย่างบริการรับตัดต่อคลิปสั้น Before/After Mew Story" loading="lazy">
+  <p style="margin:0 0 8px">เปลี่ยนฟุตเทจดิบเป็นคลิปสั้นพร้อมลง TikTok / Reels / Shorts ใส่ซับไทยตัวใหญ่คำเด้ง จังหวะกระชับ และการ์ดกราฟิก</p>
+  <ul class="kit-list">
+    <li>ลูกค้าใหม่ทดลองระดับพื้นฐาน คลิปแรก <strong>149฿</strong> (ครั้งเดียว · ดูเงื่อนไขในหน้าคิดราคา)</li>
+    <li>แพ็กมาตรฐาน Before/After เริ่ม <strong>390฿/คลิป</strong> · <strong>โปรแพ็ก 5 คลิป 1,690฿</strong> (เฉลี่ย 338฿/คลิป · มัดจำ 50%)</li>
+  </ul>
+  <div class="row">
+    <a class="btn gold" href="edit-booking.html">ดูตัวอย่าง 28 แนว + คิดราคา</a>
+    <a class="btn main" href="https://line.me/R/ti/p/@820rbpvy" target="_blank" rel="noopener">ทัก LINE พิมพ์ "สนใจตัดต่อ"</a>
+  </div>
+  <div class="row" style="grid-template-columns:1fr">
+    <a class="btn" href="https://www.facebook.com/profile.php?id=61595104552116" target="_blank" rel="noopener">ทักแชตเพจ Facebook น้องมิว Mew Story</a>
+  </div>
 </div>
 
 <h2>ติดตามเรา</h2>
 <div class="row">
-  <a class="btn" href="https://www.facebook.com/profile.php?id=61595104552116">Facebook</a>
-  <a class="btn" href="https://www.instagram.com/miu_mewstory/">Instagram</a>
+  <a class="btn" href="https://www.facebook.com/profile.php?id=61595104552116" target="_blank" rel="noopener">Facebook</a>
+  <a class="btn" href="https://www.instagram.com/miu_mewstory/" target="_blank" rel="noopener">Instagram</a>
 </div>
 
 </main>
@@ -169,18 +261,23 @@ document.querySelector('#clip button').onclick = function () {
 // เติมเฉพาะสินค้าที่ตรวจลิงก์และผ่านเกณฑ์ภายในแล้ว สูงสุด 40 ชิ้น: {name, use, url, image?}
 // ห้ามใส่ราคาตายตัวหรือตัวเลขค่าคอม
 var PRODUCTS = [
+  {name: 'MILIN CLEAN น้ำยาทำความสะอาดอเนกประสงค์จากพืช', use: 'ทำความสะอาดพื้นผิวและของใช้ในบ้าน อ่านวิธีใช้ก่อนใช้', url: 'https://s.shopee.co.th/1DB7YQ1cV'},
+  {name: 'X-IT 1.7M/1.1M ขาตั้งโทรศัพท์ & ไม้เซลฟี่', use: 'ตั้งมือถือถ่ายคลิปแนวตั้งหรือเซลฟี่ พับเก็บง่าย', url: 'https://s.shopee.co.th/40jJsv4xkq'},
+  {name: 'น้ำพริกกากหมูแม่มดน้อย 110g (พรีออเดอร์)', use: 'ของกินคู่ข้าวสวยร้อน ๆ ผลิตตามออเดอร์ เช็กวันจัดส่งหน้าร้าน', url: 'https://s.shopee.co.th/4qIQsVDz3G'},
+  {name: 'ไส้กรอกอีสาน พาข้าวเหนียว รวม 4 สูตร 1 กก.', use: 'ชุดรวม 4 สูตรสำหรับทอดหรือย่างกินที่บ้าน', url: 'https://s.shopee.co.th/4LMAHbJg14'},
+  {name: 'น้ำพริกปลาสลิด (เผ็ดน้อย) มาตรฐาน อย.', use: 'คลุกข้าวสวยร้อน ๆ รสเผ็ดน้อย', url: 'https://s.shopee.co.th/2Lb5twJFvG'},
   {name: 'P&P Pet Bag กระเป๋าเป้ใส่แมวและสุนัข', use: 'พาน้องไปหาหมอหรือกลับบ้านยาย เช็กขนาดกระเป๋าก่อนเลือก', url: 'https://s.shopee.co.th/5Av7z9yV9S'},
   {name: 'รังไก่ไข่แบบมีฝาปิดและช่องระบายอากาศ', use: 'สำหรับมุมเลี้ยงไก่ที่บ้านยาย มี 3 ขนาดให้เลือก', url: 'https://s.shopee.co.th/1qeg14MLRp'},
-{name: 'P&P พลั่วตักทรายแมว', use: 'ของใช้สำหรับกระบะทรายแมว', url: 'https://s.shopee.co.th/3LTOLMJxYm'},
-{name: 'P&P ผ้าเปียกเช็ดทำความสะอาดสัตว์เลี้ยง 80 แผ่น', use: 'เช็ดทำความสะอาดสัตว์เลี้ยง', url: 'https://s.shopee.co.th/60U9WRRqPG'},
-{name: 'Taili ถุงเก็บสูญญากาศ 3D แบบไม่ต้องใช้ปั๊ม', use: 'เก็บผ้านวมและเสื้อผ้า', url: 'https://s.shopee.co.th/4B2VKw2vUM'},
-{name: 'รางเก็บสายไฟแบบยืดหยุ่น 1 เมตร', use: 'จัดระเบียบสายไฟ', url: 'https://s.shopee.co.th/4fylvqJ1eM'},
-{name: 'คลิปหนีบผ้าม่านอาบน้ำ 2 ชิ้น', use: 'ยึดม่านกันน้ำกระเซ็น', url: 'https://s.shopee.co.th/80FDuDhJNh'},
-{name: 'ที่คีบอาหารสแตนเลสหัวซิลิโคน', use: 'ของใช้ในครัว', url: 'https://s.shopee.co.th/A00IHoh0ix'},
-{name: 'Chuno ชั้นเหล็กติดผนัง 12 x 60 ซม.', use: 'วางของติดผนัง', url: 'https://s.shopee.co.th/2qX7ketnSn'},
-{name: 'Hemnes ราวแขวนพร้อมชั้นวางรองเท้า', use: 'แขวนเสื้อ กระเป๋า และวางรองเท้า', url: 'https://s.shopee.co.th/1BOtlZWi5E'},
-{name: 'Shark Master น้ำยาล้างเครื่องซักผ้า', use: 'ทำความสะอาดเครื่องซักผ้า อ่านวิธีใช้ก่อนใช้', url: 'https://s.shopee.co.th/7pvnheP2ew'},
-{name: 'XVX ถุงหอมปรับอากาศแบบแขวน', use: 'แขวนในห้องน้ำหรือตู้เสื้อผ้า', url: 'https://s.shopee.co.th/7KzX6fOuxf'},
+  {name: 'P&P พลั่วตักทรายแมว', use: 'ของใช้สำหรับกระบะทรายแมว', url: 'https://s.shopee.co.th/3LTOLMJxYm'},
+  {name: 'P&P ผ้าเปียกเช็ดทำความสะอาดสัตว์เลี้ยง 80 แผ่น', use: 'เช็ดทำความสะอาดสัตว์เลี้ยง', url: 'https://s.shopee.co.th/60U9WRRqPG'},
+  {name: 'Taili ถุงเก็บสูญญากาศ 3D แบบไม่ต้องใช้ปั๊ม', use: 'เก็บผ้านวมและเสื้อผ้า', url: 'https://s.shopee.co.th/4B2VKw2vUM'},
+  {name: 'รางเก็บสายไฟแบบยืดหยุ่น 1 เมตร', use: 'จัดระเบียบสายไฟ', url: 'https://s.shopee.co.th/4fylvqJ1eM'},
+  {name: 'คลิปหนีบผ้าม่านอาบน้ำ 2 ชิ้น', use: 'ยึดม่านกันน้ำกระเซ็น', url: 'https://s.shopee.co.th/80FDuDhJNh'},
+  {name: 'ที่คีบอาหารสแตนเลสหัวซิลิโคน', use: 'ของใช้ในครัว', url: 'https://s.shopee.co.th/A00IHoh0ix'},
+  {name: 'Chuno ชั้นเหล็กติดผนัง 12 x 60 ซม.', use: 'วางของติดผนัง', url: 'https://s.shopee.co.th/2qX7ketnSn'},
+  {name: 'Hemnes ราวแขวนพร้อมชั้นวางรองเท้า', use: 'แขวนเสื้อ กระเป๋า และวางรองเท้า', url: 'https://s.shopee.co.th/1BOtlZWi5E'},
+  {name: 'Shark Master น้ำยาล้างเครื่องซักผ้า', use: 'ทำความสะอาดเครื่องซักผ้า อ่านวิธีใช้ก่อนใช้', url: 'https://s.shopee.co.th/7pvnheP2ew'},
+  {name: 'XVX ถุงหอมปรับอากาศแบบแขวน', use: 'แขวนในห้องน้ำหรือตู้เสื้อผ้า', url: 'https://s.shopee.co.th/7KzX6fOuxf'},
   {name: 'กล่องผ้าพับได้ สำหรับผ้านวมและเสื้อผ้า', use: 'เก็บของให้เป็นระเบียบ', url: 'https://s.shopee.co.th/3B9y92hXxD'},
   {name: 'Eve Lighting หลอดไฟเซ็นเซอร์แสง 13W', use: 'หลอดไฟเปิดปิดตามแสง', url: 'https://s.shopee.co.th/A00IHgONh6'},
   {name: 'ไฟ LED เซ็นเซอร์แบบชาร์จ พับได้', use: 'ไฟติดตั้งเสริมในบ้าน', url: 'https://s.shopee.co.th/1LiJxf7M02'},
@@ -192,14 +289,21 @@ var box = document.getElementById('products');
 document.getElementById('ad').hidden = !PRODUCTS.length; // ป้ายโฆษณาแสดงเมื่อมีลิงก์ affiliate
 if (!PRODUCTS.length) box.innerHTML = '<div class="card">กำลังคัดของชุดใหม่<p class="muted">จะขึ้นเมื่อตรวจสินค้าและลิงก์แล้ว</p></div>';
 PRODUCTS.slice(0, 40).forEach(function (p) {
-  var c = document.createElement('div'); c.className = 'card'; c.dataset.cat = /รังไก่/.test(p.name) ? 'เลี้ยงไก่' : /แมว|สัตว์เลี้ยง/.test(p.name) ? 'แมว' : /ไฟ/.test(p.name) ? 'ไฟ' : /น้ำยา|ผงขจัด/.test(p.name) ? 'ทำความสะอาด' : 'จัดบ้านและครัว';
+  var c = document.createElement('div'); c.className = 'card';
+  c.dataset.cat = /รังไก่/.test(p.name) ? 'เลี้ยงไก่'
+    : /แมว|สัตว์เลี้ยง/.test(p.name) ? 'แมว'
+    : /ไฟ/.test(p.name) ? 'ไฟ'
+    : /น้ำยา|ผงขจัด/.test(p.name) ? 'ทำความสะอาด'
+    : /ขาตั้ง|เซลฟี่/.test(p.name) ? 'อุปกรณ์ถ่ายคลิป'
+    : /น้ำพริก|ไส้กรอก/.test(p.name) ? 'อาหาร'
+    : 'จัดบ้านและครัว';
   if (p.image) { var i = document.createElement('img'); i.src = p.image; i.alt = p.name; i.style.cssText = 'width:100%;border-radius:10px'; c.appendChild(i); }
   var n = document.createElement('div'); n.textContent = p.name; c.appendChild(n);
   var u = document.createElement('p'); u.className = 'muted'; u.textContent = p.use; c.appendChild(u);
   var a = document.createElement('a'); a.className = 'btn main'; a.href = p.url; a.rel = 'sponsored noopener'; a.textContent = 'ดูที่ Shopee'; c.appendChild(a);
   box.appendChild(c);
 });
-['ทั้งหมด', 'แมว', 'ไฟ', 'จัดบ้านและครัว', 'ทำความสะอาด', 'เลี้ยงไก่'].forEach(function (k, n) {
+['ทั้งหมด', 'อาหาร', 'อุปกรณ์ถ่ายคลิป', 'ทำความสะอาด', 'แมว', 'ไฟ', 'จัดบ้านและครัว', 'เลี้ยงไก่'].forEach(function (k, n) {
   var b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', !n);
   b.onclick = function () {
     [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); });

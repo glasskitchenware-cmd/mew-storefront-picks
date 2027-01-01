@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="บริการตัดต่อคลิปสั้น Mew Story: เลือกแนวตัดต่อ คิดราคา และส่งบรีฟทาง LINE">
+<meta name="description" content="บริการตัดต่อคลิปสั้น Mew Story: เลือกแนวตัดต่อ คิดราคา (โปร ม.ค. 2027 แพ็ก 5 คลิป 1,690 บาท) และส่งบรีฟทาง LINE">
 <title>เลือกแนวตัดต่อคลิปสั้น | Mew Story</title>
 <style>
 *{box-sizing:border-box}
@@ -79,10 +79,10 @@ article.on{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
 </header>
 <section class="tiers" aria-label="ระดับและราคาต่อคลิป">
 <div><h2>พื้นฐาน</h2><strong>199 บาท</strong><span class="vol">5+ คลิป 190<br>10+ คลิป 179</span><p>ตัด ซับ เพลง<br>แก้ฟรี 1 ครั้ง</p></div>
-<div class="rec"><b>แนะนำ</b><h2>มาตรฐาน</h2><strong>390 บาท</strong><span class="vol">5+ คลิป 370<br>10+ คลิป 350</span><p>เพิ่มเสียงพากย์ AI ซับเด้ง เอฟเฟกต์เสียง ปรับสี<br>แก้ฟรี 2 ครั้ง</p></div>
+<div class="rec"><b>แนะนำ · โปร ม.ค. 2027</b><h2>มาตรฐาน</h2><strong>390 บาท</strong><span class="vol">แพ็ก 5 คลิป 1,690 (338/คลิป)<br>10+ คลิป 338/คลิป</span><p>เพิ่มเสียงพากย์ AI ซับเด้ง เอฟเฟกต์เสียง ปรับสี<br>แก้ฟรี 2 ครั้ง</p></div>
 <div><h2>พรีเมียม</h2><strong>790 บาท</strong><span class="vol">5+ คลิป 750<br>10+ คลิป 710</span><p>เพิ่มปกคลิป กราฟิกเคลื่อนไหว เลเยอร์หน้า-หลัง เปลี่ยนฉาก<br>แก้ฟรี 2 ครั้ง</p></div>
 </section>
-<p class="note"><b>ลูกค้าใหม่ คลิปแรกระดับพื้นฐาน 149 บาท (ครั้งเดียว)</b><br>ราคาต่อคลิปสั้นไม่เกิน 1 นาที ลูกค้าส่งฟุตเทจมาเอง (ไม่รวมถ่ายทำ)</p>
+<p class="note"><b>ลูกค้าใหม่ คลิปแรกระดับพื้นฐาน 149 บาท (ครั้งเดียว)</b> · <b>โปร ม.ค. 2027: แพ็กมาตรฐาน 5 คลิป 1,690 บาท (มัดจำ 50%)</b><br>ราคาต่อคลิปสั้นไม่เกิน 1 นาที ลูกค้าส่งฟุตเทจมาเอง (ไม่รวมถ่ายทำ)</p>
 
 <section class="box" id="calc">
 <h2>คิดราคา</h2>
@@ -159,7 +159,7 @@ story:['อบอุ่นสารคดี','หลอนลุ้น','คน
 trip:['ท่องเที่ยว ทรานสิชันลื่น','งานอีเวนต์ ครบรอบ','ย้อนยุค VHS','แนะนำที่พัก','หวานละมุน','นีออนย้อนยุค'],
 fun:['ตลกมีม หยุดแล้วซูม','สายเยอะ','AI เปลี่ยนฉาก','สายพลัง กีฬา-ฟิตเนส','นีออนย้อนยุค','สปอร์ตเหลืองจัด','ไทม์ไลน์เสียง']};
 var BASIC=['คลีนมินิมอล','หวานละมุน','นิทานภาพนิ่ง','รีวิวของใช้','แนะนำที่พัก','แมกกาซีนมินิมอล'],PREMIUM=['ตัวอักษรเร็วตรงเสียง','ซามูไร','สายเยอะ','AI เปลี่ยนฉาก','หลอนลุ้น','ไทม์ไลน์เสียง','เปิดตัวสินค้าแบบโฆษณา','กราฟิกข้อมูลเคลื่อนไหว'];
-var LEVEL=['พื้นฐาน','มาตรฐาน','พรีเมียม'],PRICE=[199,390,790],RATES=[[199,190,179],[390,370,350],[790,750,710]];
+var LEVEL=['พื้นฐาน','มาตรฐาน','พรีเมียม'],PRICE=[199,390,790],RATES=[[199,190,179],[390,338,338],[790,750,710]];
 var EXTRA={voice:['เสียงพากย์ AI',79,[0]],cover:['ปกคลิป',49,[0,1]],size:['อีกขนาดจอ',59,[0,1,2]],rush:['งานด่วน 24 ชม.',150,[0,1,2]],long:['ยาวเกิน 1 นาที',100,[0,1,2]]};
 function tier(n){return BASIC.indexOf(n)>=0?0:PREMIUM.indexOf(n)>=0?2:1}
 function $(id){return document.getElementById(id)}
@@ -192,10 +192,12 @@ $('newrow').hidden=level!==0;
 $('minrow').hidden=!document.querySelector('[data-x=long]').checked;
 $('incl').textContent=level===1?'รวมเสียงพากย์ AI แล้ว':level===2?'รวมเสียงพากย์ AI และปกคลิปแล้ว':'';
 $('total').textContent=baht(sum());
-var l=items();if(saved())l.push('ประหยัด '+baht(saved())+' (เรท '+(count()>=10?10:5)+' คลิปขึ้นไป)');
+var l=items();
+if(saved()){l.push(level===1?'ประหยัด '+baht(saved())+' (โปร ม.ค. 2027 · แพ็ก 5 คลิป 1,690฿ / 338฿ ต่อคลิป)':'ประหยัด '+baht(saved())+' (เรท '+(count()>=10?10:5)+' คลิปขึ้นไป)')}
 $('lines').textContent=l.join('\n');
 var n=count(),h=[];if(picked&&tier(picked)!==level)h.push('แบบ “'+picked+'” เป็นระดับ'+LEVEL[tier(picked)]);
-if(n<10){var t=n<5?5:10;h.push('เพิ่มอีก '+(t-n)+' คลิปได้เรทถูกลง')}
+if(n<5){h.push('เพิ่มอีก '+(5-n)+' คลิปได้เรทถูกลง'+(level===1?' (แพ็ก 5 คลิป 1,690 บาท)':''))}
+else if(n<10&&RATES[level][2]<RATES[level][1]){h.push('เพิ่มอีก '+(10-n)+' คลิปได้เรทถูกลง')}
 $('hint').textContent=h.join(' · ');
 $('status').textContent=(picked?picked+' · ':'')+LEVEL[level]+' '+n+' คลิป = '+baht(sum())}
 function summary(){var l=['สนใจตัดต่อคลิป Mew Story'];
