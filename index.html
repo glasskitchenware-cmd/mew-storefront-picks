@@ -1,4 +1,3 @@
-<!-- WF3-1015-RECOVERY -->
 <!doctype html>
 <html lang="th">
 <head>
@@ -7,10 +6,42 @@
 <title>Mew Story · เรื่องผีไทย ของใช้ สติกเกอร์ และบริการตัดต่อ</title>
 </head>
 <body>
+<main>
+<header><h1>Mew Story</h1><p>เรื่องผีไทย สินค้าดิจิทัล 2027 รับตัดต่อ ของใช้ในบ้าน และสติกเกอร์แก๊งน้องมิว</p></header>
 <nav class="hub" aria-label="ทางลัด">
   <a class="hl" href="https://www.youtube.com/watch?v=PhFYkbyazlw" target="_blank" rel="noopener">🕯️ YouTube ดูเรื่องผีบ้านยายรวดเดียวจบ<small>รวม 10 ตอน 3 เรื่อง · Vol.8 สาธารณะแล้ว</small></a>
   <a href="https://line.me/S/shop/sticker/author/6819624/th" target="_blank" rel="noopener">🎨 ร้านสติกเกอร์ &amp; ธีม LINE แก๊งน้องมิว (ชุดเปิดขายแล้ว)<small>สวัสดีปีใหม่ 16 · วาเลนไทน์ · ตรุษจีน · ธีม Cozy New Year 2027</small></a>
   <a href="#things">🛒 ของใช้จริง &amp; ของดีแบรนด์ไทย Thaimart + Shopee<small>คัดแล้วในหน้านี้ · ไฟเซ็นเซอร์ทางเดิน อุโมงค์แมว ผงทำความสะอาด และของใช้บ้านยาย</small></a>
   <a href="edit-booking.html">✂️ จ้างตัดต่อคลิปสั้นเริ่ม ฿149<small>ลูกค้าใหม่คลิปแรก ฿149 · โปร 5 คลิป ฿1,690 · ดูตัวอย่าง 28 แนว</small></a>
 </nav>
-</body></html>
+<h2 id="latest">คลิปล่าสุด</h2>
+<span class="aibadge">🤖 ป้าย AI: คลิปด้านล่างนี้ใช้ AI ช่วยสร้าง</span>
+<a class="card newclip" href="https://youtu.be/PhFYkbyazlw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/PhFYkbyazlw/hqdefault.jpg" alt="รวม 3 เรื่องผีบ้านยาย ฟังยาวก่อนนอน Vol.8" loading="lazy"><span><b>รวม 3 เรื่องผีบ้านยาย ฟังยาวก่อนนอน Vol.8 (10 ตอนจบ)</b><small>อัปเดต 2 ม.ค. 2027 · เสาตกน้ำมัน · ที่นอนใต้ตีน · ชามข้าวที่รอเจ้าของ · ดูบน YouTube ›</small></span></a>
+<a class="card newclip" href="https://youtu.be/2ZtkA2b5xZw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/2ZtkA2b5xZw/hqdefault.jpg" alt="ตะเกียงข้างเมรุ รวม 4 ตอนจบ" loading="lazy"><span><b>ตะเกียงข้างเมรุ (รวม 4 ตอนจบ · ดูรวดเดียว)</b><small>อัปเดต 1 ม.ค. 2027 · เรื่องผีบ้านยาย · ดูบน YouTube ›</small></span></a>
+<h2 id="things">ของที่น้องมิวเลือก</h2>
+<div id="products"></div>
+<script>
+var PRODUCTS = [
+  {name: 'Yuedpao Fluffy Gozy Bag กระเป๋าอเนกประสงค์ยืดได้', use: 'ใส่ของใช้หรือของเดินทาง จัดระเบียบกระเป๋าให้ง่ายขึ้น', url: 'https://s.shopee.co.th/4qIC85Fsks'},
+  {name: 'LIFE+ พัดลมไอเย็นไฟฟ้าแบบพกพา', use: 'พัดลมพกพาไว้ใช้ในบ้านหรือเวลาเดินทาง', url: 'https://s.shopee.co.th/3g6Ek5OFZA'},
+  {name: 'AIIJAA พัดลมพกพา Mini Turbo Fan 100 ระดับ', use: 'พัดลมมือถือปรับระดับลมได้', url: 'https://s.shopee.co.th/7KzX6xbvVK'},
+  {name: 'สวิตช์เซ็นเซอร์สัมผัส / กวาดมือ 12V-24V IR Motion Sensor', use: 'เปิดปิดไฟอัตโนมัติตามการเคลื่อนไหวในทางเดิน', url: 'https://s.shopee.co.th/8poKthlXPZ'},
+  {name: 'Shark Master น้ำยาล้างเครื่องซักผ้า', use: 'ทำความสะอาดเครื่องซักผ้า อ่านวิธีใช้ก่อนใช้', url: 'https://s.shopee.co.th/7pvnheP2ew'},
+  {name: 'Eve Lighting หลอดไฟเซ็นเซอร์แสง 13W', use: 'หลอดไฟเปิดปิดตามแสง', url: 'https://s.shopee.co.th/A00IHgONh6'},
+  {name: 'ไฟ LED เซ็นเซอร์แบบชาร์จ พับได้', use: 'ไฟติดตั้งเสริมในบ้าน', url: 'https://s.shopee.co.th/1LiJxf7M02'},
+  {name: 'P&P อุโมงค์แมว', use: 'ที่มุดเล่นของแมวที่บ้าน', url: 'https://s.shopee.co.th/AUwYx8DwXd'},
+  {name: 'P&P Pet Bag กระเป๋าเป้ใส่แมวและสุนัข', use: 'พาน้องไปหาหมอหรือกลับบ้านยาย', url: 'https://s.shopee.co.th/5Av7z9yV9S'},
+  {name: 'Boost ผงขจัดคราบตะกรันและหินปูน', use: 'ของใช้ทำความสะอาด อ่านวิธีใช้ก่อนใช้', url: 'https://s.shopee.co.th/9KkbUc9kVs'}
+];
+var box = document.getElementById('products');
+PRODUCTS.forEach(function (p) {
+  var c = document.createElement('div'); c.className = 'card';
+  var n = document.createElement('div'); n.textContent = p.name; c.appendChild(n);
+  var u = document.createElement('p'); u.textContent = p.use; c.appendChild(u);
+  var a = document.createElement('a'); a.href = p.url; a.rel = 'sponsored noopener'; a.textContent = 'ดูที่ Shopee'; c.appendChild(a);
+  box.appendChild(c);
+});
+</script>
+</main>
+</body>
+</html>
